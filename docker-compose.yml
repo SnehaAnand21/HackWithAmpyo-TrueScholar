@@ -1,0 +1,32 @@
+services:
+  verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: truescholar-verifier
+    ports:
+      - "8001:8001"
+    environment:
+      - APP_ENV=production
+      - DEVICE=cpu
+      - HF_LOCAL_ONLY=true
+      - PRELOAD_MODELS_ON_STARTUP=true
+      - DATABASE_PATH=/app/data/truescholar_verify.db
+    volumes:
+      - verifier_data:/app/data
+      - ./reports:/app/reports
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: truescholar-dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      - verifier
+    restart: unless-stopped
+
+volumes:
+  verifier_data:

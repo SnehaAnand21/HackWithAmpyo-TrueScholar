@@ -1,0 +1,1289 @@
+openapi: 3.1.0
+info:
+  title: TrueScholar AI Reliability Verification Engine
+  description: Standalone, self-hosted, open-weight AI Hallucination Detection, Contradiction
+    Analysis, Reliability Scoring, and Explainability Engine for TrueScholar (Team
+    Pacers — HackWithAMYPO 2026 Grand Finale).
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      tags:
+      - Shared Integration Contract
+      summary: Service and model health check
+      description: Reports service readiness, local model availability, memory footprint,
+        and offline status.
+      operationId: health_check_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /verify:
+    post:
+      tags:
+      - Shared Integration Contract
+      summary: Verify AI-generated answer (Shared Integration Contract)
+      description: Primary endpoint for Harshini's FastAPI backend (TrueScholar Shared
+        Contract).
+      operationId: verify_shared_verify_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SharedVerifyRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedVerifyResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/health:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: PS2 service health check
+      operationId: ps2_health_api_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /api/v1/verify:
+    post:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Verify AI response (Official HackWithAMYPO PS2 Contract)
+      operationId: ps2_verify_api_v1_verify_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PS2VerifyRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PS2VerifyResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/sources:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: List trusted academic reference passages
+      operationId: list_sources_api_v1_sources_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/upload-document:
+    post:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Extract page-referenced passages from PDF/TXT/MD
+      operationId: upload_document_api_v1_upload_document_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_upload_document_api_v1_upload_document_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/analytics:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Aggregate verification analytics
+      operationId: get_analytics_api_v1_analytics_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/dashboard:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Trust Dashboard summary payload
+      operationId: get_dashboard_api_v1_dashboard_get
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 20
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/models:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Detailed local model availability and footprint
+      operationId: get_models_api_v1_models_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/demo-scenarios:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Pre-built Final Round live demo scenarios
+      operationId: get_demo_scenarios_api_v1_demo_scenarios_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/evaluation:
+    get:
+      tags:
+      - PS2 Evaluation & Trust Dashboard API
+      summary: Latest real scikit-learn benchmark evaluation report
+      operationId: get_evaluation_api_v1_evaluation_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /:
+    get:
+      tags:
+      - Service Info
+      summary: Root
+      operationId: root__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    Body_upload_document_api_v1_upload_document_post:
+      properties:
+        file:
+          type: string
+          format: binary
+          contentMediaType: application/octet-stream
+          title: File
+        document_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Title
+        save_to_store:
+          type: boolean
+          title: Save To Store
+          default: false
+      type: object
+      required:
+      - file
+      title: Body_upload_document_api_v1_upload_document_post
+    CitationCheck:
+      properties:
+        marker:
+          type: string
+          title: Marker
+        matched_document_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Matched Document Id
+        matched_passage_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Matched Passage Id
+        is_valid:
+          type: boolean
+          title: Is Valid
+        reason:
+          type: string
+          title: Reason
+      type: object
+      required:
+      - marker
+      - is_valid
+      - reason
+      title: CitationCheck
+      description: Audit result for inline citations mentioned in the AI answer.
+    CitationMetadataInput:
+      properties:
+        citation_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Citation Id
+        document_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Id
+        document_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Title
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        marker:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Marker
+        extra:
+          additionalProperties: true
+          type: object
+          title: Extra
+      type: object
+      title: CitationMetadataInput
+      description: Optional citation metadata supplied alongside retrieved passages.
+    ContradictionSeverity:
+      type: string
+      enum:
+      - low
+      - moderate
+      - high
+      - critical
+      title: ContradictionSeverity
+      description: Severity of detected contradictions (Module 6).
+    EvidencePassageInput:
+      properties:
+        passage_id:
+          type: string
+          minLength: 1
+          title: Passage Id
+        document_id:
+          type: string
+          minLength: 1
+          title: Document Id
+        document_title:
+          type: string
+          minLength: 1
+          title: Document Title
+        page_number:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Page Number
+        text:
+          type: string
+          minLength: 1
+          title: Text
+        source_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Url
+        section:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Section
+        credibility_score:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Credibility Score
+      type: object
+      required:
+      - passage_id
+      - document_id
+      - document_title
+      - text
+      title: EvidencePassageInput
+      description: Standard academic source passage structure (Shared Contract).
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HallucinationRiskResult:
+      properties:
+        risk_score:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Risk Score
+        risk_percentage:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Risk Percentage
+        risk_category:
+          $ref: '#/components/schemas/RiskCategory'
+        components:
+          additionalProperties:
+            type: number
+          type: object
+          title: Components
+        calibration_note:
+          type: string
+          title: Calibration Note
+          default: Estimated risk index based on claim support, contradiction evidence,
+            missing citations, and model uncertainty; NOT a calibrated probability.
+        explanation:
+          type: string
+          title: Explanation
+      type: object
+      required:
+      - risk_category
+      - explanation
+      title: HallucinationRiskResult
+      description: Estimated hallucination risk metric (Module 10).
+    HealthResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+        service:
+          type: string
+          title: Service
+        version:
+          type: string
+          title: Version
+        models_available:
+          type: boolean
+          title: Models Available
+        offline_mode:
+          type: boolean
+          title: Offline Mode
+        device:
+          type: string
+          title: Device
+        models:
+          items:
+            $ref: '#/components/schemas/ModelStatus'
+          type: array
+          title: Models
+        memory_usage_mb:
+          type: number
+          title: Memory Usage Mb
+        system_memory_total_gb:
+          type: number
+          title: System Memory Total Gb
+        system_memory_available_gb:
+          type: number
+          title: System Memory Available Gb
+        latency_budget_ms:
+          type: number
+          title: Latency Budget Ms
+        trusted_reference_count:
+          type: integer
+          title: Trusted Reference Count
+        timestamp:
+          type: string
+          title: Timestamp
+      type: object
+      required:
+      - status
+      - service
+      - version
+      - models_available
+      - offline_mode
+      - device
+      - models
+      - memory_usage_mb
+      - system_memory_total_gb
+      - system_memory_available_gb
+      - latency_budget_ms
+      - trusted_reference_count
+      - timestamp
+      title: HealthResponse
+      description: GET /health and GET /api/v1/health response schema.
+    ModelStatus:
+      properties:
+        name:
+          type: string
+          title: Name
+        role:
+          type: string
+          title: Role
+        loaded:
+          type: boolean
+          title: Loaded
+        device:
+          type: string
+          title: Device
+        offline_ready:
+          type: boolean
+          title: Offline Ready
+        load_time_ms:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Load Time Ms
+        error:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error
+      type: object
+      required:
+      - name
+      - role
+      - loaded
+      - device
+      - offline_ready
+      title: ModelStatus
+      description: Availability and resource status for a single local model.
+    NLIProbabilities:
+      properties:
+        entailment:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Entailment
+        neutral:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Neutral
+        contradiction:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Contradiction
+        predicted_label:
+          type: string
+          title: Predicted Label
+        confidence:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+      type: object
+      required:
+      - entailment
+      - neutral
+      - contradiction
+      - predicted_label
+      - confidence
+      title: NLIProbabilities
+      description: Probability distribution output by the local DeBERTa NLI model
+        (Module 4).
+    PS2FlaggedSpan:
+      properties:
+        text:
+          type: string
+          title: Text
+        reason:
+          type: string
+          title: Reason
+        start_offset:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Start Offset
+        end_offset:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: End Offset
+        claim_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Claim Id
+        verdict:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Verdict
+        evidence_excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Evidence Excerpt
+        document_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Title
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+      type: object
+      required:
+      - text
+      - reason
+      title: PS2FlaggedSpan
+      description: Flagged span entry per official PS2 contract (+ additive trace
+        info).
+    PS2VerifyRequest:
+      properties:
+        response_text:
+          type: string
+          title: Response Text
+          description: AI-generated response text to verify.
+        source_context:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Source Context
+          description: Optional list of reference source passages. If omitted, checks
+            against the local trusted reference store.
+        question:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Question
+          description: Optional student question for context.
+        use_reference_store:
+          type: boolean
+          title: Use Reference Store
+          description: When source_context is empty, fall back to the local trusted
+            reference store.
+          default: true
+      type: object
+      required:
+      - response_text
+      title: PS2VerifyRequest
+      description: Official PS2 POST /api/v1/verify request payload.
+    PS2VerifyResponse:
+      properties:
+        verification_id:
+          type: string
+          title: Verification Id
+        verification_status:
+          type: string
+          title: Verification Status
+        reliability_score:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Reliability Score
+          description: Normalized 0.0–1.0 heuristic reliability indicator (matches
+            Stage 2 doc).
+        reliability_score_100:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Reliability Score 100
+          description: Equivalent 0–100 heuristic reliability score.
+        hallucination_probability:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Hallucination Probability
+          description: Estimated hallucination risk index (0.0–1.0); not a calibrated
+            probability.
+        confidence_score:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Confidence Score
+          description: Average model confidence across evaluated claims.
+        verdict:
+          type: string
+          title: Verdict
+          description: trustworthy | partially_reliable | misleading | fabricated
+            | unverifiable | verification_unavailable
+        trust_verdict_display:
+          type: string
+          title: Trust Verdict Display
+        flagged_spans:
+          items:
+            $ref: '#/components/schemas/PS2FlaggedSpan'
+          type: array
+          title: Flagged Spans
+        contradictions_count:
+          type: integer
+          title: Contradictions Count
+          default: 0
+        overall_explanation:
+          type: string
+          title: Overall Explanation
+        recommendations:
+          items:
+            type: string
+          type: array
+          title: Recommendations
+        score_breakdown:
+          $ref: '#/components/schemas/ScoreBreakdown'
+        source_passages_used:
+          items:
+            $ref: '#/components/schemas/EvidencePassageInput'
+          type: array
+          title: Source Passages Used
+        processing_time_ms:
+          type: number
+          title: Processing Time Ms
+        within_latency_budget:
+          type: boolean
+          title: Within Latency Budget
+        models_used:
+          additionalProperties: true
+          type: object
+          title: Models Used
+      type: object
+      required:
+      - verification_id
+      - verification_status
+      - verdict
+      - trust_verdict_display
+      - flagged_spans
+      - overall_explanation
+      - score_breakdown
+      - processing_time_ms
+      - within_latency_budget
+      title: PS2VerifyResponse
+      description: Official PS2 POST /api/v1/verify response payload.
+    RiskCategory:
+      type: string
+      enum:
+      - Low
+      - Moderate
+      - High
+      - Critical
+      - Unavailable
+      title: RiskCategory
+      description: Hallucination risk bands (Module 10).
+    ScoreBreakdown:
+      properties:
+        formula:
+          type: string
+          title: Formula
+        total_claims:
+          type: integer
+          title: Total Claims
+        verifiable_claims:
+          type: integer
+          title: Verifiable Claims
+        supported_count:
+          type: integer
+          title: Supported Count
+        contradicted_count:
+          type: integer
+          title: Contradicted Count
+        insufficient_evidence_count:
+          type: integer
+          title: Insufficient Evidence Count
+        misleading_count:
+          type: integer
+          title: Misleading Count
+        fabricated_count:
+          type: integer
+          title: Fabricated Count
+        non_factual_count:
+          type: integer
+          title: Non Factual Count
+        support_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Support Ratio
+        contradiction_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Contradiction Ratio
+        unsupported_ratio:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Unsupported Ratio
+        evidence_coverage:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Evidence Coverage
+        mean_evidence_strength:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Mean Evidence Strength
+        mean_model_uncertainty:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Mean Model Uncertainty
+        raw_support_component:
+          type: number
+          title: Raw Support Component
+          default: 0.0
+        coverage_component:
+          type: number
+          title: Coverage Component
+          default: 0.0
+        strength_component:
+          type: number
+          title: Strength Component
+          default: 0.0
+        contradiction_penalty:
+          type: number
+          title: Contradiction Penalty
+          default: 0.0
+        uncertainty_penalty:
+          type: number
+          title: Uncertainty Penalty
+          default: 0.0
+        calibration_note:
+          type: string
+          title: Calibration Note
+          default: This is a transparent evidence-based heuristic score (0-100), NOT
+            a statistically calibrated probability of factual truth.
+        explanation:
+          type: string
+          title: Explanation
+      type: object
+      required:
+      - formula
+      - total_claims
+      - verifiable_claims
+      - supported_count
+      - contradicted_count
+      - insufficient_evidence_count
+      - misleading_count
+      - fabricated_count
+      - non_factual_count
+      - explanation
+      title: ScoreBreakdown
+      description: Transparent mathematical breakdown of Reliability Score (Module
+        7).
+    SharedClaimItem:
+      properties:
+        claim_id:
+          type: string
+          title: Claim Id
+        text:
+          type: string
+          title: Text
+        start_offset:
+          type: integer
+          title: Start Offset
+        end_offset:
+          type: integer
+          title: End Offset
+        verdict:
+          type: string
+          title: Verdict
+        evidence_ids:
+          items:
+            type: string
+          type: array
+          title: Evidence Ids
+        explanation:
+          type: string
+          title: Explanation
+        statement_type:
+          $ref: '#/components/schemas/StatementType'
+        is_verifiable:
+          type: boolean
+          title: Is Verifiable
+        requires_multi_evidence:
+          type: boolean
+          title: Requires Multi Evidence
+          default: false
+        support_score:
+          type: number
+          title: Support Score
+        supporting_document:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Supporting Document
+        supporting_document_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Supporting Document Id
+        source_page:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Source Page
+        evidence_excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Evidence Excerpt
+        semantic_similarity:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Semantic Similarity
+        nli_result:
+          anyOf:
+          - $ref: '#/components/schemas/NLIProbabilities'
+          - type: 'null'
+        model_confidence:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Model Confidence
+        detection_basis:
+          type: string
+          title: Detection Basis
+          default: evidence_grounded
+        recommendation:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Recommendation
+      type: object
+      required:
+      - claim_id
+      - text
+      - start_offset
+      - end_offset
+      - verdict
+      - evidence_ids
+      - explanation
+      - statement_type
+      - is_verifiable
+      - support_score
+      title: SharedClaimItem
+      description: Claim item required by the Shared Integration Contract + explainability
+        fields.
+    SharedClaimVerdictItem:
+      properties:
+        claim_id:
+          type: string
+          title: Claim Id
+        verdict:
+          type: string
+          title: Verdict
+        support_score:
+          type: number
+          title: Support Score
+        model_confidence:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Model Confidence
+        is_verifiable:
+          type: boolean
+          title: Is Verifiable
+      type: object
+      required:
+      - claim_id
+      - verdict
+      - support_score
+      - is_verifiable
+      title: SharedClaimVerdictItem
+      description: Compact claim verdict summary entry (Module 11).
+    SharedContradictionItem:
+      properties:
+        claim_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Claim Id
+        evidence_id:
+          type: string
+          title: Evidence Id
+        explanation:
+          type: string
+          title: Explanation
+        contradiction_id:
+          type: string
+          title: Contradiction Id
+        contradiction_type:
+          type: string
+          title: Contradiction Type
+          default: claim_to_source
+        conflicting_evidence_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Conflicting Evidence Id
+        document_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Id
+        document_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Document Title
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        severity:
+          $ref: '#/components/schemas/ContradictionSeverity'
+        contradiction_score:
+          type: number
+          title: Contradiction Score
+        evidence_excerpt:
+          type: string
+          title: Evidence Excerpt
+        conflicting_excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Conflicting Excerpt
+        detected_signals:
+          items:
+            type: string
+          type: array
+          title: Detected Signals
+      type: object
+      required:
+      - evidence_id
+      - explanation
+      - contradiction_id
+      - severity
+      - contradiction_score
+      - evidence_excerpt
+      title: SharedContradictionItem
+      description: Contradiction entry matching the Shared Integration Contract.
+    SharedExplanationItem:
+      properties:
+        claim_id:
+          type: string
+          title: Claim Id
+        claim_text:
+          type: string
+          title: Claim Text
+        evidence_status:
+          type: string
+          title: Evidence Status
+        supporting_document:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Supporting Document
+        source_page:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Source Page
+        evidence_excerpt:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Evidence Excerpt
+        nli_result:
+          anyOf:
+          - $ref: '#/components/schemas/NLIProbabilities'
+          - type: 'null'
+        confidence:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Confidence
+        explanation:
+          type: string
+          title: Explanation
+      type: object
+      required:
+      - claim_id
+      - claim_text
+      - evidence_status
+      - explanation
+      title: SharedExplanationItem
+      description: Structured per-claim explanation object (Modules 9 & 11).
+    SharedSupportingEvidenceItem:
+      properties:
+        claim_id:
+          type: string
+          title: Claim Id
+        passage_id:
+          type: string
+          title: Passage Id
+        document_id:
+          type: string
+          title: Document Id
+        document_title:
+          type: string
+          title: Document Title
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        excerpt:
+          type: string
+          title: Excerpt
+        semantic_similarity:
+          type: number
+          title: Semantic Similarity
+        nli_label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Nli Label
+        nli_probabilities:
+          anyOf:
+          - $ref: '#/components/schemas/NLIProbabilities'
+          - type: 'null'
+        relation:
+          type: string
+          title: Relation
+      type: object
+      required:
+      - claim_id
+      - passage_id
+      - document_id
+      - document_title
+      - excerpt
+      - semantic_similarity
+      - relation
+      title: SharedSupportingEvidenceItem
+      description: Traceable supporting or conflicting evidence excerpt (Module 11).
+    SharedVerifyRequest:
+      properties:
+        question:
+          type: string
+          minLength: 1
+          title: Question
+          description: Original student question.
+        generated_answer:
+          type: string
+          title: Generated Answer
+          description: AI-generated answer text to be verified.
+        evidence_passages:
+          items:
+            $ref: '#/components/schemas/EvidencePassageInput'
+          type: array
+          title: Evidence Passages
+          description: Retrieved academic source passages with document & page metadata.
+        citation_metadata:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/CitationMetadataInput'
+            type: array
+          - type: 'null'
+          title: Citation Metadata
+          description: Optional structured citation metadata attached by the RAG pipeline.
+      type: object
+      required:
+      - question
+      - generated_answer
+      title: SharedVerifyRequest
+      description: POST /verify request schema (Shared Integration Contract).
+    SharedVerifyResponse:
+      properties:
+        verification_id:
+          type: string
+          title: Verification Id
+        verification_status:
+          $ref: '#/components/schemas/VerificationStatus'
+        reliability_score:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Reliability Score
+        trust_verdict:
+          $ref: '#/components/schemas/TrustVerdict'
+        hallucination_risk:
+          anyOf:
+          - type: number
+            maximum: 1.0
+            minimum: 0.0
+          - type: 'null'
+          title: Hallucination Risk
+        claims:
+          items:
+            $ref: '#/components/schemas/SharedClaimItem'
+          type: array
+          title: Claims
+        contradictions:
+          items:
+            $ref: '#/components/schemas/SharedContradictionItem'
+          type: array
+          title: Contradictions
+        claim_verdicts:
+          items:
+            $ref: '#/components/schemas/SharedClaimVerdictItem'
+          type: array
+          title: Claim Verdicts
+        supporting_evidence:
+          items:
+            $ref: '#/components/schemas/SharedSupportingEvidenceItem'
+          type: array
+          title: Supporting Evidence
+        hallucination_risk_details:
+          $ref: '#/components/schemas/HallucinationRiskResult'
+        explanations:
+          items:
+            $ref: '#/components/schemas/SharedExplanationItem'
+          type: array
+          title: Explanations
+        overall_explanation:
+          type: string
+          title: Overall Explanation
+        contradiction_summary:
+          type: string
+          title: Contradiction Summary
+        recommendations:
+          items:
+            type: string
+          type: array
+          title: Recommendations
+        citation_checks:
+          items:
+            $ref: '#/components/schemas/CitationCheck'
+          type: array
+          title: Citation Checks
+        score_breakdown:
+          $ref: '#/components/schemas/ScoreBreakdown'
+        original_answer:
+          type: string
+          title: Original Answer
+        processing_time_ms:
+          type: number
+          title: Processing Time Ms
+        within_latency_budget:
+          type: boolean
+          title: Within Latency Budget
+        models_used:
+          additionalProperties: true
+          type: object
+          title: Models Used
+      type: object
+      required:
+      - verification_id
+      - verification_status
+      - trust_verdict
+      - claims
+      - contradictions
+      - hallucination_risk_details
+      - overall_explanation
+      - contradiction_summary
+      - score_breakdown
+      - original_answer
+      - processing_time_ms
+      - within_latency_budget
+      - models_used
+      title: SharedVerifyResponse
+      description: POST /verify response schema (Shared Integration Contract).
+    StatementType:
+      type: string
+      enum:
+      - factual
+      - conversational
+      - opinion
+      - assumption
+      - inference
+      title: StatementType
+      description: Distinguishes factual assertions from other statement types.
+    TrustVerdict:
+      type: string
+      enum:
+      - Trustworthy
+      - Partially Reliable
+      - Unverifiable
+      - Misleading
+      - Fabricated
+      - Verification unavailable
+      title: TrustVerdict
+      description: Five project trust verdicts + explicit unavailable status (Module
+        8).
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    VerificationStatus:
+      type: string
+      enum:
+      - completed
+      - insufficient_evidence
+      - failed
+      title: VerificationStatus
+      description: Shared contract verification status.

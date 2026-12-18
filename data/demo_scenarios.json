@@ -1,0 +1,118 @@
+[
+  {
+    "id": "demo-trustworthy",
+    "title": "1. Correct Answer (Trustworthy)",
+    "tag": "Trustworthy",
+    "description": "Every factual claim is logically entailed by the retrieved CS101 source with exact citations.",
+    "question": "Who created Python and when was it first released?",
+    "generated_answer": "Python was created by Guido van Rossum at CWI in the Netherlands [REF-PY-01]. It was first released in 1991 [REF-PY-01]. Python emphasizes code readability through significant indentation.",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-PY-01",
+        "document_id": "DOC-PY101",
+        "document_title": "CS101 Introduction to Python Programming",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation."
+      }
+    ]
+  },
+  {
+    "id": "demo-contradiction",
+    "title": "2. Direct Contradiction (Misleading / Fabricated)",
+    "tag": "Contradiction",
+    "description": "The AI states the wrong release year (2001 vs 1991) and swaps tuple mutability.",
+    "question": "When was Python first released and are tuples mutable?",
+    "generated_answer": "Python was first released in 2001 [REF-PY-01]. Tuples in Python are mutable ordered sequences whose elements can be freely changed after creation [REF-PY-02].",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-PY-01",
+        "document_id": "DOC-PY101",
+        "document_title": "CS101 Introduction to Python Programming",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0."
+      },
+      {
+        "passage_id": "REF-PY-02",
+        "document_id": "DOC-PY101",
+        "document_title": "CS101 Introduction to Python Programming",
+        "page_number": 18,
+        "text": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Tuples are immutable ordered sequences whose elements cannot be changed once defined."
+      }
+    ]
+  },
+  {
+    "id": "demo-partial",
+    "title": "3. Partially Supported Answer",
+    "tag": "Partially Reliable",
+    "description": "Mixes genuinely supported algorithmic facts with an unsupported claim not present in the source.",
+    "question": "Explain binary search and its hardware acceleration.",
+    "generated_answer": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity. It was originally popularized on quantum microprocessors at MIT in 1983.",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-DSA-02",
+        "document_id": "DOC-DSA201",
+        "document_title": "Data Structures and Algorithms Lecture Notes",
+        "page_number": 27,
+        "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half."
+      }
+    ]
+  },
+  {
+    "id": "demo-unverifiable",
+    "title": "4. Insufficient Evidence (Unverifiable)",
+    "tag": "Unverifiable",
+    "description": "The system honestly reports Unverifiable instead of pretending to know or falsely crying Fabricated.",
+    "question": "What is the hostel Wi-Fi speed limit on campus?",
+    "generated_answer": "The campus hostel Wi-Fi provides 500 Mbps per student room during evening study hours.",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-POL-01",
+        "document_id": "DOC-ACAD2026",
+        "document_title": "Easwari Engineering College Academic Handbook 2026",
+        "page_number": 14,
+        "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination."
+      }
+    ]
+  },
+  {
+    "id": "demo-fabricated-citation",
+    "title": "5. Fabricated Citation & Altered Policy",
+    "tag": "Fabricated",
+    "description": "Demonstrates citation auditing catching a non-existent document alongside a false attendance rule.",
+    "question": "What is the minimum attendance required for university exams?",
+    "generated_answer": "According to the latest circular, students only need 35% attendance to appear for end-semester examinations [FAKE-DOC-999]. Condonation is never permitted under any medical circumstance [FAKE-DOC-999].",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-POL-01",
+        "document_id": "DOC-ACAD2026",
+        "document_title": "Easwari Engineering College Academic Handbook 2026",
+        "page_number": 14,
+        "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination. Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department."
+      }
+    ]
+  },
+  {
+    "id": "demo-cross-source",
+    "title": "6. Cross-Source Contradiction Alert",
+    "tag": "Cross-Source Conflict",
+    "description": "Two retrieved institutional documents disagree on assessment weighting — caught automatically!",
+    "question": "What is the internal and end-semester exam weighting for theory courses?",
+    "generated_answer": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester exam carries 60% weightage.",
+    "evidence_passages": [
+      {
+        "passage_id": "REF-POL-02A",
+        "document_id": "DOC-ACAD2026",
+        "document_title": "Academic Handbook 2026",
+        "page_number": 22,
+        "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage."
+      },
+      {
+        "passage_id": "REF-POL-02B",
+        "document_id": "DOC-LEGACY2021",
+        "document_title": "Legacy Syllabus Circular 2021",
+        "page_number": 3,
+        "text": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage."
+      }
+    ]
+  }
+]

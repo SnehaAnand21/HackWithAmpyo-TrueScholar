@@ -1,0 +1,22 @@
+{
+  "question": "Who created Python and when was it first released?",
+  "generated_answer": "Python was created by Guido van Rossum [REF-PY-01]. It was first released in 1991 [REF-PY-01].",
+  "evidence_passages": [
+    {
+      "passage_id": "REF-PY-01",
+      "document_id": "DOC-PY101",
+      "document_title": "CS101 Introduction to Python Programming",
+      "page_number": 4,
+      "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0."
+    }
+  ],
+  "citation_metadata": [
+    {
+      "citation_id": "CIT-1",
+      "document_id": "DOC-PY101",
+      "document_title": "CS101 Introduction to Python Programming",
+      "page_number": 4,
+      "marker": "[REF-PY-01]"
+    }
+  ]
+}

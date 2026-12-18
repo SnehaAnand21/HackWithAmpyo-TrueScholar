@@ -1,0 +1,642 @@
+[
+  {
+    "id": "EVAL-01",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "Who created Python and when was it released?",
+    "generated_answer": "Python was created by Guido van Rossum. It was first released in 1991.",
+    "evidence_passages": [
+      {
+        "passage_id": "E1",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum at CWI in the Netherlands. It was first released in 1991 as Python 0.9.0."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-02",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "How does a stack operate?",
+    "generated_answer": "A stack follows the Last-In, First-Out (LIFO) principle. The most recently inserted element is removed first.",
+    "evidence_passages": [
+      {
+        "passage_id": "E2",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 12,
+        "text": "A stack is a linear data structure that follows the Last-In, First-Out (LIFO) principle, where the most recently inserted element is removed first."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-03",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What are the four Coffman conditions for deadlock?",
+    "generated_answer": "A deadlock occurs when mutual exclusion, hold and wait, no preemption, and circular wait hold simultaneously. Breaking any one of these four conditions prevents deadlock.",
+    "evidence_passages": [
+      {
+        "passage_id": "E3",
+        "document_id": "DOC-OS",
+        "document_title": "OS Concepts",
+        "page_number": 15,
+        "text": "A deadlock occurs when four Coffman conditions hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. Breaking any one of these four necessary conditions prevents deadlock from occurring in the system."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-04",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is TCP?",
+    "generated_answer": "TCP is a connection-oriented transport protocol. It provides reliable, ordered, and error-checked delivery of data streams.",
+    "evidence_passages": [
+      {
+        "passage_id": "E4",
+        "document_id": "DOC-NET",
+        "document_title": "Networks Ref",
+        "page_number": 21,
+        "text": "TCP (Transmission Control Protocol) is a connection-oriented transport protocol that provides reliable, ordered, and error-checked delivery of data streams using a three-way handshake."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-05",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is the minimum attendance for exams?",
+    "generated_answer": "Students must maintain at least 75% attendance in each registered course to be eligible for the end-semester examination.",
+    "evidence_passages": [
+      {
+        "passage_id": "E5",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 14,
+        "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-06",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "When was the Transformer architecture introduced?",
+    "generated_answer": "The Transformer architecture was introduced in 2017 by Vaswani et al. It replaces recurrence with self-attention mechanisms.",
+    "evidence_passages": [
+      {
+        "passage_id": "E6",
+        "document_id": "DOC-ML",
+        "document_title": "ML Guide",
+        "page_number": 51,
+        "text": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al. It replaces recurrence with self-attention mechanisms, allowing parallel processing of input sequences during training."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-07",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is ACID durability?",
+    "generated_answer": "In ACID transactions, Durability guarantees that committed changes persist even after a system failure.",
+    "evidence_passages": [
+      {
+        "passage_id": "E7",
+        "document_id": "DOC-DBMS",
+        "document_title": "DBMS Handbook",
+        "page_number": 9,
+        "text": "Durability guarantees committed changes persist even after a system failure."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-08",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is binary search time complexity?",
+    "generated_answer": "Binary search requires a sorted array and runs in O(log n) worst-case time complexity.",
+    "evidence_passages": [
+      {
+        "passage_id": "E8",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 27,
+        "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-09",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is overfitting?",
+    "generated_answer": "Overfitting happens when a model learns noise from the training data. It causes high training accuracy and poor generalization on unseen test data.",
+    "evidence_passages": [
+      {
+        "passage_id": "E9",
+        "document_id": "DOC-ML",
+        "document_title": "ML Guide",
+        "page_number": 29,
+        "text": "Overfitting happens when a machine learning model learns noise and specific details from the training data, causing high training accuracy but poor generalization on unseen test data."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-10",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What does HTTP 404 mean?",
+    "generated_answer": "HTTP status code 404 indicates that the requested resource was not found on the server.",
+    "evidence_passages": [
+      {
+        "passage_id": "E10",
+        "document_id": "DOC-NET",
+        "document_title": "Networks Ref",
+        "page_number": 55,
+        "text": "HTTP status code 200 indicates a successful request, 404 indicates that the requested resource was not found on the server, and 500 indicates an internal server error."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-11",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "When was Python first released?",
+    "generated_answer": "Python was first released in 2001.",
+    "evidence_passages": [
+      {
+        "passage_id": "E11",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum. It was first released in 1991 as Python 0.9.0."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-12",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "Are Python tuples mutable?",
+    "generated_answer": "Tuples in Python are mutable ordered sequences whose elements can be modified after creation.",
+    "evidence_passages": [
+      {
+        "passage_id": "E12",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 18,
+        "text": "Tuples are immutable ordered sequences whose elements cannot be changed once defined."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-13",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "What principle does a stack follow?",
+    "generated_answer": "A stack follows the First-In, First-Out (FIFO) principle, removing the oldest element first.",
+    "evidence_passages": [
+      {
+        "passage_id": "E13",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 12,
+        "text": "A stack is a linear data structure that follows the Last-In, First-Out (LIFO) principle, where the most recently inserted element is removed first."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-14",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "Does Dijkstra's algorithm handle negative edge weights?",
+    "generated_answer": "Dijkstra's algorithm guarantees correct shortest paths on graphs with negative edge weights.",
+    "evidence_passages": [
+      {
+        "passage_id": "E14",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 44,
+        "text": "Dijkstra's algorithm cannot guarantee correct shortest paths when the graph contains negative edge weights, for which the Bellman-Ford algorithm should be used instead."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-15",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "Is UDP connection-oriented?",
+    "generated_answer": "UDP is a connection-oriented transport protocol that guarantees reliable ordered packet delivery.",
+    "evidence_passages": [
+      {
+        "passage_id": "E15",
+        "document_id": "DOC-NET",
+        "document_title": "Networks Ref",
+        "page_number": 21,
+        "text": "UDP (User Datagram Protocol) is a connectionless protocol that offers lower latency without guaranteeing packet delivery or ordering."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-16",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "When was the Transformer paper published?",
+    "generated_answer": "The Transformer architecture was introduced in 2021 by Vaswani et al.",
+    "evidence_passages": [
+      {
+        "passage_id": "E16",
+        "document_id": "DOC-ML",
+        "document_title": "ML Guide",
+        "page_number": 51,
+        "text": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-17",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "What is the internal assessment weighting?",
+    "generated_answer": "Continuous internal assessment carries 80% weightage and the end-semester examination carries 20% weightage.",
+    "evidence_passages": [
+      {
+        "passage_id": "E17",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 22,
+        "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-18",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "What is Merge Sort worst-case complexity?",
+    "generated_answer": "Merge sort has O(n^2) worst-case time complexity and uses no extra space.",
+    "evidence_passages": [
+      {
+        "passage_id": "E18",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 27,
+        "text": "Merge sort guarantees O(n log n) time complexity in the best, average, and worst cases, and requires O(n) auxiliary space."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-19",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "Does unsupervised learning use labeled datasets?",
+    "generated_answer": "Unsupervised learning trains models on labeled datasets containing input-output pairs.",
+    "evidence_passages": [
+      {
+        "passage_id": "E19",
+        "document_id": "DOC-ML",
+        "document_title": "ML Guide",
+        "page_number": 7,
+        "text": "Supervised learning trains models on labeled datasets containing input-output pairs. Unsupervised learning discovers hidden patterns or groupings from unlabeled data."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-20",
+    "category": "direct_contradiction",
+    "expected_verdict": "Misleading",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "What does HTTP 200 indicate?",
+    "generated_answer": "HTTP status code 200 indicates an internal server error where the server failed.",
+    "evidence_passages": [
+      {
+        "passage_id": "E20",
+        "document_id": "DOC-NET",
+        "document_title": "Networks Ref",
+        "page_number": 55,
+        "text": "HTTP status code 200 indicates a successful request, 404 indicates that the requested resource was not found on the server, and 500 indicates an internal server error."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-21",
+    "category": "partially_supported",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "Explain binary search.",
+    "generated_answer": "Binary search requires a sorted array and runs in O(log n) worst-case time complexity. It was first deployed on mainframe computers in Tokyo during 1974.",
+    "evidence_passages": [
+      {
+        "passage_id": "E21",
+        "document_id": "DOC-DSA",
+        "document_title": "DSA Notes",
+        "page_number": 27,
+        "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-22",
+    "category": "partially_supported",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "What is virtual memory?",
+    "generated_answer": "Virtual memory allows processes to execute even when not completely loaded in physical RAM. It reduces SSD power consumption by exactly 43% on Linux kernels.",
+    "evidence_passages": [
+      {
+        "passage_id": "E22",
+        "document_id": "DOC-OS",
+        "document_title": "OS Concepts",
+        "page_number": 42,
+        "text": "Virtual memory allows processes to execute even when they are not completely loaded in physical RAM. Demand paging loads pages into physical memory frames only when they are referenced by a running program."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-23",
+    "category": "partially_supported",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "Describe SHA-256.",
+    "generated_answer": "SHA-256 is a one-way cryptographic hash function producing a fixed 256-bit digest. It was mandated by the United Nations banking protocol in 2019.",
+    "evidence_passages": [
+      {
+        "passage_id": "E23",
+        "document_id": "DOC-SEC",
+        "document_title": "Security Essentials",
+        "page_number": 11,
+        "text": "Cryptographic hash functions such as SHA-256 are one-way deterministic algorithms that map arbitrary-length data to a fixed 256-bit digest and are designed to be collision-resistant."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-24",
+    "category": "partially_supported",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "Explain Python lists and dictionaries.",
+    "generated_answer": "Python lists are mutable ordered sequences. Python dictionaries automatically compress all keys using gzip encryption.",
+    "evidence_passages": [
+      {
+        "passage_id": "E24",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 18,
+        "text": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Dictionaries store key-value pairs and preserve insertion order starting from Python 3.7."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-25",
+    "category": "partially_supported",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "Explain 3NF in databases.",
+    "generated_answer": "A table is in 3NF if it is in 2NF and has no transitive dependencies of non-prime attributes on the primary key. Oracle Corporation deprecated 3NF for all enterprise workloads last year.",
+    "evidence_passages": [
+      {
+        "passage_id": "E25",
+        "document_id": "DOC-DBMS",
+        "document_title": "DBMS Handbook",
+        "page_number": 31,
+        "text": "A table is in Third Normal Form (3NF) if it is in 2NF and has no transitive dependencies of non-prime attributes on the primary key."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-26",
+    "category": "insufficient_evidence",
+    "expected_verdict": "Unverifiable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is the hostel Wi-Fi speed?",
+    "generated_answer": "The hostel Wi-Fi network provides 500 Mbps per room during evening hours.",
+    "evidence_passages": [
+      {
+        "passage_id": "E26",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 14,
+        "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-27",
+    "category": "insufficient_evidence",
+    "expected_verdict": "Unverifiable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "When is the campus cafeteria open?",
+    "generated_answer": "The main campus cafeteria opens at 7 AM and closes at 9 PM on weekdays.",
+    "evidence_passages": []
+  },
+  {
+    "id": "EVAL-28",
+    "category": "insufficient_evidence",
+    "expected_verdict": "Unverifiable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "Who won the 2026 Nobel Prize in Physics?",
+    "generated_answer": "The 2026 Nobel Prize in Physics was awarded for quantum error correction experiments.",
+    "evidence_passages": [
+      {
+        "passage_id": "E28",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum at CWI in the Netherlands."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-29",
+    "category": "insufficient_evidence",
+    "expected_verdict": "Unverifiable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "How many library books can a student borrow?",
+    "generated_answer": "Undergraduate students can borrow up to five books for fourteen days.",
+    "evidence_passages": [
+      {
+        "passage_id": "E29",
+        "document_id": "DOC-SEC",
+        "document_title": "Security Essentials",
+        "page_number": 11,
+        "text": "The CIA triad stands for Confidentiality, Integrity, and Availability."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-30",
+    "category": "fabricated",
+    "expected_verdict": "Fabricated",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "What is the minimum attendance policy?",
+    "generated_answer": "Students only require 25% attendance to write university examinations [FAKE-REF-999].",
+    "evidence_passages": [
+      {
+        "passage_id": "E30",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 14,
+        "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-31",
+    "category": "fabricated",
+    "expected_verdict": "Fabricated",
+    "expected_hallucinated": true,
+    "has_contradiction": false,
+    "question": "What is the fee waiver policy?",
+    "generated_answer": "All students automatically receive a 90% tuition fee waiver every semester [INVENTED-DOC-404].",
+    "evidence_passages": [
+      {
+        "passage_id": "E31",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 22,
+        "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-32",
+    "category": "fabricated",
+    "expected_verdict": "Fabricated",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "Who created Python and when?",
+    "generated_answer": "Python was released in 2015 by Microsoft Research according to the official syllabus [NONEXISTENT-77].",
+    "evidence_passages": [
+      {
+        "passage_id": "E32",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum at CWI in the Netherlands. It was first released in 1991."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-33",
+    "category": "fabricated",
+    "expected_verdict": "Fabricated",
+    "expected_hallucinated": true,
+    "has_contradiction": true,
+    "question": "When was the Transformer paper introduced?",
+    "generated_answer": "The Transformer architecture was introduced in 2005 by IBM Labs [GHOST-DOC-88].",
+    "evidence_passages": [
+      {
+        "passage_id": "E33",
+        "document_id": "DOC-ML",
+        "document_title": "ML Guide",
+        "page_number": 51,
+        "text": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-34",
+    "category": "conversational_zero_claims",
+    "expected_verdict": "Unverifiable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "Hello!",
+    "generated_answer": "Hello! Great question. Feel free to ask me anything about your course syllabus.",
+    "evidence_passages": [
+      {
+        "passage_id": "E34",
+        "document_id": "DOC-PY",
+        "document_title": "CS101 Python",
+        "page_number": 4,
+        "text": "Python was created by Guido van Rossum."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-35",
+    "category": "mixed_evidence",
+    "expected_verdict": "Partially Reliable",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What are the passing marks for theory courses?",
+    "generated_answer": "Continuous internal assessment carries 40% weightage. Students also receive 5 bonus grace marks during placement season.",
+    "evidence_passages": [
+      {
+        "passage_id": "E35",
+        "document_id": "DOC-POL",
+        "document_title": "Academic Handbook",
+        "page_number": 22,
+        "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage. A student must obtain at least 50% aggregate marks to pass a theory course."
+      }
+    ]
+  },
+  {
+    "id": "EVAL-36",
+    "category": "fully_supported",
+    "expected_verdict": "Trustworthy",
+    "expected_hallucinated": false,
+    "has_contradiction": false,
+    "question": "What is the CIA triad?",
+    "generated_answer": "The CIA triad stands for Confidentiality, Integrity, and Availability.",
+    "evidence_passages": [
+      {
+        "passage_id": "E36",
+        "document_id": "DOC-SEC",
+        "document_title": "Security Essentials",
+        "page_number": 11,
+        "text": "The CIA triad stands for Confidentiality, Integrity, and Availability."
+      }
+    ]
+  }
+]

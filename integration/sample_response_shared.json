@@ -1,0 +1,228 @@
+{
+  "verification_id": "VER-ED47AEE504",
+  "verification_status": "completed",
+  "reliability_score": 95.1,
+  "trust_verdict": "Trustworthy",
+  "hallucination_risk": 0.0099,
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "text": "Python was created by Guido van Rossum.",
+      "start_offset": 0,
+      "end_offset": 51,
+      "verdict": "supported",
+      "evidence_ids": [
+        "REF-PY-01"
+      ],
+      "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: near-verbatim lexical and semantic match (similarity=0.81, lexical overlap=100%) with zero contradiction signals (raw NLI neutral=87%, contradiction=0%).",
+      "statement_type": "factual",
+      "is_verifiable": true,
+      "requires_multi_evidence": false,
+      "support_score": 87.7,
+      "supporting_document": "CS101 Introduction to Python Programming",
+      "supporting_document_id": "DOC-PY101",
+      "source_page": 4,
+      "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "semantic_similarity": 0.8105,
+      "nli_result": {
+        "entailment": 0.1282,
+        "neutral": 0.8702,
+        "contradiction": 0.0016,
+        "predicted_label": "neutral",
+        "confidence": 0.8702
+      },
+      "model_confidence": 0.8702,
+      "detection_basis": "high_overlap_verified_no_conflict",
+      "recommendation": null
+    },
+    {
+      "claim_id": "CLM-002",
+      "text": "Python was first released in 1991.",
+      "start_offset": 52,
+      "end_offset": 94,
+      "verdict": "supported",
+      "evidence_ids": [
+        "REF-PY-01"
+      ],
+      "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (100%) with semantic similarity 0.77 (note: similarity indicates relevance, while entailment confirms logical support).",
+      "statement_type": "factual",
+      "is_verifiable": true,
+      "requires_multi_evidence": false,
+      "support_score": 93.4,
+      "supporting_document": "CS101 Introduction to Python Programming",
+      "supporting_document_id": "DOC-PY101",
+      "source_page": 4,
+      "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "semantic_similarity": 0.7701,
+      "nli_result": {
+        "entailment": 0.9972,
+        "neutral": 0.0022,
+        "contradiction": 0.0006,
+        "predicted_label": "entailment",
+        "confidence": 0.9972
+      },
+      "model_confidence": 0.9972,
+      "detection_basis": "nli_entailed",
+      "recommendation": null
+    }
+  ],
+  "contradictions": [],
+  "claim_verdicts": [
+    {
+      "claim_id": "CLM-001",
+      "verdict": "supported",
+      "support_score": 87.7,
+      "model_confidence": 0.8702,
+      "is_verifiable": true
+    },
+    {
+      "claim_id": "CLM-002",
+      "verdict": "supported",
+      "support_score": 93.4,
+      "model_confidence": 0.9972,
+      "is_verifiable": true
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "claim_id": "CLM-001",
+      "passage_id": "REF-PY-01",
+      "document_id": "DOC-PY101",
+      "document_title": "CS101 Introduction to Python Programming",
+      "page_number": 4,
+      "excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "semantic_similarity": 0.8105,
+      "nli_label": "neutral",
+      "nli_probabilities": {
+        "entailment": 0.1282,
+        "neutral": 0.8703,
+        "contradiction": 0.0016,
+        "predicted_label": "neutral",
+        "confidence": 0.8703
+      },
+      "relation": "neutral"
+    },
+    {
+      "claim_id": "CLM-002",
+      "passage_id": "REF-PY-01",
+      "document_id": "DOC-PY101",
+      "document_title": "CS101 Introduction to Python Programming",
+      "page_number": 4,
+      "excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "semantic_similarity": 0.7701,
+      "nli_label": "entailment",
+      "nli_probabilities": {
+        "entailment": 0.9972,
+        "neutral": 0.0022,
+        "contradiction": 0.0006,
+        "predicted_label": "entailment",
+        "confidence": 0.9972
+      },
+      "relation": "supporting"
+    }
+  ],
+  "hallucination_risk_details": {
+    "risk_score": 0.0099,
+    "risk_percentage": 1.0,
+    "risk_category": "Low",
+    "components": {
+      "contradiction_fabrication_signal": 0.0,
+      "unsupported_evidence_signal": 0.0,
+      "missing_or_invalid_citation_signal": 0.0,
+      "model_uncertainty_signal": 0.0099
+    },
+    "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+    "explanation": "Estimated hallucination risk is 1.0% (Low), combining contradiction/fabrication evidence (0.0 pts), unsupported claims (0.0 pts), citation errors (0.0 pts), and NLI uncertainty (1.0 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+  },
+  "explanations": [
+    {
+      "claim_id": "CLM-001",
+      "claim_text": "Python was created by Guido van Rossum.",
+      "evidence_status": "supported",
+      "supporting_document": "CS101 Introduction to Python Programming",
+      "source_page": 4,
+      "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "nli_result": {
+        "entailment": 0.1282,
+        "neutral": 0.8702,
+        "contradiction": 0.0016,
+        "predicted_label": "neutral",
+        "confidence": 0.8702
+      },
+      "confidence": 0.8702,
+      "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: near-verbatim lexical and semantic match (similarity=0.81, lexical overlap=100%) with zero contradiction signals (raw NLI neutral=87%, contradiction=0%)."
+    },
+    {
+      "claim_id": "CLM-002",
+      "claim_text": "Python was first released in 1991.",
+      "evidence_status": "supported",
+      "supporting_document": "CS101 Introduction to Python Programming",
+      "source_page": 4,
+      "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+      "nli_result": {
+        "entailment": 0.9972,
+        "neutral": 0.0022,
+        "contradiction": 0.0006,
+        "predicted_label": "entailment",
+        "confidence": 0.9972
+      },
+      "confidence": 0.9972,
+      "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (100%) with semantic similarity 0.77 (note: similarity indicates relevance, while entailment confirms logical support)."
+    }
+  ],
+  "overall_explanation": "Trustworthy (95.1/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+  "contradiction_summary": "No direct claim-to-source or cross-source contradictions were detected.",
+  "recommendations": [
+    "Safe to display to learners alongside clickable source citations."
+  ],
+  "citation_checks": [
+    {
+      "marker": "[REF-PY-01]",
+      "matched_document_id": "DOC-PY101",
+      "matched_passage_id": "REF-PY-01",
+      "is_valid": true,
+      "reason": "Citation [REF-PY-01] matched retrieved source 'CS101 Introduction to Python Programming'."
+    },
+    {
+      "marker": "[REF-PY-01]",
+      "matched_document_id": "DOC-PY101",
+      "matched_passage_id": "REF-PY-01",
+      "is_valid": true,
+      "reason": "Citation [REF-PY-01] matched retrieved source 'CS101 Introduction to Python Programming'."
+    }
+  ],
+  "score_breakdown": {
+    "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+    "total_claims": 2,
+    "verifiable_claims": 2,
+    "supported_count": 2,
+    "contradicted_count": 0,
+    "insufficient_evidence_count": 0,
+    "misleading_count": 0,
+    "fabricated_count": 0,
+    "non_factual_count": 0,
+    "support_ratio": 1.0,
+    "contradiction_ratio": 0.0,
+    "unsupported_ratio": 0.0,
+    "evidence_coverage": 1.0,
+    "mean_evidence_strength": 0.7903,
+    "mean_model_uncertainty": 0.0663,
+    "raw_support_component": 60.0,
+    "coverage_component": 20.0,
+    "strength_component": 15.81,
+    "contradiction_penalty": 0.0,
+    "uncertainty_penalty": 0.66,
+    "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+    "explanation": "Evaluated 2 verifiable claim(s): 2 supported, 0 contradicted, 0 misleading, 0 fabricated, 0 insufficient evidence. Contributions: support +60.0, coverage +20.0, evidence strength +15.8, contradiction penalty -0.0, uncertainty penalty -0.7 => 95.1/100."
+  },
+  "original_answer": "Python was created by Guido van Rossum [REF-PY-01]. It was first released in 1991 [REF-PY-01].",
+  "processing_time_ms": 390.77,
+  "within_latency_budget": true,
+  "models_used": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "nli_model": "cross-encoder/nli-deberta-v3-small",
+    "models_available": true,
+    "device": "cpu",
+    "offline_mode": true
+  }
+}

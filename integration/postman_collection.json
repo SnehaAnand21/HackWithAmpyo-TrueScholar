@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "TrueScholar AI Reliability Verification Engine",
+    "description": "HackWithAMYPO 2026 Grand Finale — Team Pacers. Covers BOTH Shared Contract (/verify) and Official PS2 Contract (/api/v1/verify).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8001" }
+  ],
+  "item": [
+    {
+      "name": "GET /health (Shared)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "POST /verify (Shared Contract — Trustworthy)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"Who created Python and when was it first released?\",\n  \"generated_answer\": \"Python was created by Guido van Rossum [REF-PY-01]. It was first released in 1991 [REF-PY-01].\",\n  \"evidence_passages\": [\n    {\n      \"passage_id\": \"REF-PY-01\",\n      \"document_id\": \"DOC-PY101\",\n      \"document_title\": \"CS101 Introduction to Python Programming\",\n      \"page_number\": 4,\n      \"text\": \"Python was created by Guido van Rossum at CWI. It was first released in 1991 as Python 0.9.0.\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/verify (Official PS2 — Contradiction)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"response_text\": \"Python was first released in 2001.\",\n  \"source_context\": [\"Python was first released in 1991 as Python 0.9.0.\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/v1/health (PS2)",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/health" }
+    },
+    {
+      "name": "GET /api/v1/sources",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/sources" }
+    },
+    {
+      "name": "GET /api/v1/analytics",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/analytics" }
+    },
+    {
+      "name": "GET /api/v1/evaluation",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/evaluation" }
+    }
+  ]
+}

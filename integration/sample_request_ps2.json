@@ -1,0 +1,7 @@
+{
+  "response_text": "Python was first released in 2001. Tuples in Python are mutable ordered sequences.",
+  "source_context": [
+    "Python was created by Guido van Rossum. It was first released in 1991 as Python 0.9.0.",
+    "Tuples are immutable ordered sequences whose elements cannot be changed once defined."
+  ]
+}

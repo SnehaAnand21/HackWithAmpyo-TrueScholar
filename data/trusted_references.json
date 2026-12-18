@@ -1,0 +1,164 @@
+[
+  {
+    "passage_id": "REF-PY-01",
+    "document_id": "DOC-PY101",
+    "document_title": "CS101 Introduction to Python Programming",
+    "page_number": 4,
+    "section": "History of Python",
+    "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation and supports multiple programming paradigms including procedural, object-oriented, and functional programming.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-PY-02",
+    "document_id": "DOC-PY101",
+    "document_title": "CS101 Introduction to Python Programming",
+    "page_number": 18,
+    "section": "Core Data Types",
+    "text": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Tuples are immutable ordered sequences whose elements cannot be changed once defined. Dictionaries store key-value pairs and preserve insertion order starting from Python 3.7.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-DSA-01",
+    "document_id": "DOC-DSA201",
+    "document_title": "Data Structures and Algorithms Lecture Notes",
+    "page_number": 12,
+    "section": "Stacks and Queues",
+    "text": "A stack is a linear data structure that follows the Last-In, First-Out (LIFO) principle, where the most recently inserted element is removed first. A queue follows the First-In, First-Out (FIFO) principle, where elements are removed in the same order they were added.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-DSA-02",
+    "document_id": "DOC-DSA201",
+    "document_title": "Data Structures and Algorithms Lecture Notes",
+    "page_number": 27,
+    "section": "Searching and Sorting Complexity",
+    "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half. Merge sort guarantees O(n log n) time complexity in the best, average, and worst cases, and requires O(n) auxiliary space. Quick sort has O(n log n) average-case complexity but O(n^2) worst-case time complexity.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-DSA-03",
+    "document_id": "DOC-DSA201",
+    "document_title": "Data Structures and Algorithms Lecture Notes",
+    "page_number": 44,
+    "section": "Shortest Path Algorithms",
+    "text": "Dijkstra's algorithm finds the shortest path from a single source vertex to all other vertices in a graph with non-negative edge weights. It cannot guarantee correct shortest paths when the graph contains negative edge weights, for which the Bellman-Ford algorithm should be used instead.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-DBMS-01",
+    "document_id": "DOC-DBMS301",
+    "document_title": "Database Management Systems Handbook",
+    "page_number": 9,
+    "section": "ACID Transactions",
+    "text": "Relational database transactions follow ACID properties: Atomicity ensures a transaction executes completely or not at all; Consistency preserves database integrity constraints; Isolation keeps concurrent transactions from interfering with each other; Durability guarantees committed changes persist even after a system failure.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-DBMS-02",
+    "document_id": "DOC-DBMS301",
+    "document_title": "Database Management Systems Handbook",
+    "page_number": 31,
+    "section": "Normalization",
+    "text": "A table is in Second Normal Form (2NF) if it is in First Normal Form and every non-prime attribute is fully functionally dependent on the entire primary key. A table is in Third Normal Form (3NF) if it is in 2NF and has no transitive dependencies of non-prime attributes on the primary key.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-OS-01",
+    "document_id": "DOC-OS204",
+    "document_title": "Operating Systems Concepts Summary",
+    "page_number": 15,
+    "section": "Deadlocks",
+    "text": "A deadlock occurs when four Coffman conditions hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. Breaking any one of these four necessary conditions prevents deadlock from occurring in the system.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-OS-02",
+    "document_id": "DOC-OS204",
+    "document_title": "Operating Systems Concepts Summary",
+    "page_number": 42,
+    "section": "Virtual Memory",
+    "text": "Virtual memory allows processes to execute even when they are not completely loaded in physical RAM. Demand paging loads pages into physical memory frames only when they are referenced by a running program, triggering a page fault if the page is not currently in memory.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-NET-01",
+    "document_id": "DOC-NET302",
+    "document_title": "Computer Networks Core Reference",
+    "page_number": 21,
+    "section": "Transport Layer Protocols",
+    "text": "TCP (Transmission Control Protocol) is a connection-oriented transport protocol that provides reliable, ordered, and error-checked delivery of data streams using a three-way handshake. UDP (User Datagram Protocol) is a connectionless protocol that offers lower latency without guaranteeing packet delivery or ordering.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-NET-02",
+    "document_id": "DOC-NET302",
+    "document_title": "Computer Networks Core Reference",
+    "page_number": 55,
+    "section": "HTTP Status Codes",
+    "text": "HTTP status code 200 indicates a successful request, 404 indicates that the requested resource was not found on the server, and 500 indicates an internal server error. HTTPS encrypts HTTP traffic over TLS to protect confidentiality and integrity in transit.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-ML-01",
+    "document_id": "DOC-ML401",
+    "document_title": "Applied Machine Learning Course Guide",
+    "page_number": 7,
+    "section": "Learning Paradigms",
+    "text": "Supervised learning trains models on labeled datasets containing input-output pairs, such as classification and regression. Unsupervised learning discovers hidden patterns or groupings from unlabeled data, such as k-means clustering and dimensionality reduction.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-ML-02",
+    "document_id": "DOC-ML401",
+    "document_title": "Applied Machine Learning Course Guide",
+    "page_number": 29,
+    "section": "Overfitting and Regularization",
+    "text": "Overfitting happens when a machine learning model learns noise and specific details from the training data, causing high training accuracy but poor generalization on unseen test data. Common mitigation techniques include regularization (L1/L2), dropout, cross-validation, and gathering more training data.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-ML-03",
+    "document_id": "DOC-ML401",
+    "document_title": "Applied Machine Learning Course Guide",
+    "page_number": 51,
+    "section": "Transformer Architecture",
+    "text": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al. It replaces recurrence with self-attention mechanisms, allowing parallel processing of input sequences during training.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-POL-01",
+    "document_id": "DOC-ACAD2026",
+    "document_title": "Easwari Engineering College Academic Handbook 2026",
+    "page_number": 14,
+    "section": "Attendance Eligibility",
+    "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination. Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-POL-02",
+    "document_id": "DOC-ACAD2026",
+    "document_title": "Easwari Engineering College Academic Handbook 2026",
+    "page_number": 22,
+    "section": "Assessment Weighting",
+    "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage. A student must obtain at least 50% aggregate marks to pass a theory course.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-RAG-01",
+    "document_id": "DOC-AI412",
+    "document_title": "Retrieval-Augmented Generation & NLI Primer",
+    "page_number": 6,
+    "section": "Verification Principles",
+    "text": "Retrieval-Augmented Generation reduces hallucinations by grounding LLM answers in retrieved external passages, yet citations alone do not guarantee factual correctness. Natural Language Inference evaluates whether a premise logically entails, contradicts, or is neutral toward a hypothesis.",
+    "credibility_score": 1.0
+  },
+  {
+    "passage_id": "REF-SEC-01",
+    "document_id": "DOC-SEC305",
+    "document_title": "Information Security Essentials",
+    "page_number": 11,
+    "section": "CIA Triad and Hashing",
+    "text": "The CIA triad stands for Confidentiality, Integrity, and Availability. Cryptographic hash functions such as SHA-256 are one-way deterministic algorithms that map arbitrary-length data to a fixed 256-bit digest and are designed to be collision-resistant.",
+    "credibility_score": 1.0
+  }
+]
