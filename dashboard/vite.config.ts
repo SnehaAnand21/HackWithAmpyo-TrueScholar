@@ -9,6 +9,10 @@ export default defineConfig({
       '/verify': 'http://127.0.0.1:8001',
       '/health': 'http://127.0.0.1:8001',
       '/api': 'http://127.0.0.1:8001',
+      '/ps7': {
+        target: 'http://127.0.0.1:8000',
+        rewrite: (path) => path.replace(/^\/ps7/, ''),
+      },
     },
   },
 })

@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: truescholar-verifier
+    container_name: truescholar-ps2-verifier
     ports:
       - "8001:8001"
     environment:
@@ -17,6 +17,25 @@ services:
       - ./reports:/app/reports
     restart: unless-stopped
 
+  ps7:
+    build:
+      context: .
+      dockerfile: ps7_backend/Dockerfile
+    container_name: truescholar-ps7-rag
+    ports:
+      - "8000:8000"
+    environment:
+      - VERIFIER_BASE_URL=http://verifier:8001
+      - DEVICE=cpu
+      - HF_LOCAL_ONLY=true
+      - DATABASE_PATH=/app/data/ps7_platform.db
+      - FAISS_INDEX_PATH=/app/data/ps7_faiss.index
+    volumes:
+      - ps7_data:/app/data
+    depends_on:
+      - verifier
+    restart: unless-stopped
+
   dashboard:
     build:
       context: ./dashboard
@@ -26,7 +45,9 @@ services:
       - "5173:80"
     depends_on:
       - verifier
+      - ps7
     restart: unless-stopped
 
 volumes:
   verifier_data:
+  ps7_data:
