@@ -7,18 +7,12 @@
 
 ---
 
-## 1. Respective Team Contributions (Preparation Guideline #6)
+## 1. Grand Finale Presenters & Team Contributions (Guideline #6)
 
-### Harshini Kishore — Developer 1 (Platform & PS7 Local RAG)
-- **Role:** Student/Faculty/Admin Portal, Authentication, Knowledge Base Ingestion & Hybrid Retrieval (`ps7_backend/` + Role UI)
-- **Key Contributions:**
-  - JWT + `bcrypt` RBAC authentication (`student`, `faculty`, `admin`) with 3 instant demo accounts.
-  - PyMuPDF PDF/TXT/MD upload pipeline, sentence-boundary chunking, page-number preservation.
-  - Hybrid dense vector search (FAISS `IndexFlatIP` / exact L2-normalized NumPy IP fallback on Windows Python 3.14) + `BM25Okapi` keyword search fused via **Reciprocal Rank Fusion (RRF)**.
-  - Local grounded answer generation (`POST /api/v1/ask`) with inline `[PASSAGE_ID]` citations & optional Ollama (`llama3`/`mistral`) adapter.
-  - Student AI Chat (with conversation history), Faculty Audit Queue & Docs Manager, Admin User/System Console.
+> **Attending Final Round Presenters (2-Member Team):** **Sneha A** & **Varsha B Kishan**  
+> *(Stage 1/2 collaborator credit: Harshini Kishore)*
 
-### Sneha A — Developer 2 (AI Reliability, Hallucination Detection & Explainability — PS2)
+### Sneha A — Lead Presenter (AI Reliability, Hallucination Detection & Explainability — PS2)
 - **Role:** Independent AI Verification Engine (`app/`), Explainability UI, Benchmarking & API Contracts
 - **Key Contributions:**
   - Standalone FastAPI verification service exposing **both** the Shared Contract (`POST /verify`, `GET /health`) and the Official PS2 Contract (`POST /api/v1/verify`, `GET /api/v1/health`).
@@ -28,24 +22,25 @@
   - **Scoring, Trust Verdict & XAI** (`reliability_scorer.py`, `trust_classifier.py`, `explainability_engine.py`): transparent mathematical formula (`0–100`), hallucination risk index, 5 verdicts + `Verification unavailable`.
   - **Real Evaluation Harness** (`run_benchmark.py`): `scikit-learn` Precision, Recall, F1, Confusion Matrix, FPR, FNR, Brier/ECE, p50/p95 latency.
 
-### Varsha B Kishan — Team Member
-- **Role:** UI/UX Testing, Evaluation Support & Final Round Presentation *(adjust/confirm specific role before presenting)*
+### Varsha B Kishan — Co-Presenter (Unified PS7 Platform, Testing & Live Demo)
+- **Role:** PS7 Local RAG Portal Demo, Auth/Role Workflows, End-to-End QA & Problem Framing
 - **Key Contributions:**
-  - Supports end-to-end QA testing across Student, Faculty, Admin, and Explainability views.
-  - Assists with dataset/scenario validation, documentation review, and live Final Round demonstration coordination.
+  - Presents the **problem statement**, institutional impact, and **Student / Faculty / Admin** role-based portal workflows (`ps7_backend/` + React UI).
+  - Drives the live **PS7 Local RAG** demo: JWT login, course-scoped **FAISS + BM25 hybrid retrieval**, PDF upload & indexing, inline `[PASSAGE_ID]` citations, and Faculty Citation Audit queue.
+  - End-to-end QA testing across desktop, tablet, and mobile viewports plus demo scenario validation.
 
 ---
 
-## 2. 4-Minute Live Demo Script (Requirement #8 & Grand Finale)
+## 2. 4-Minute Live Demo Script — Sneha A & Varsha B Kishan (Requirement #8)
 
 | Time | Speaker | What to Show Live on Screen | Key Line to Say |
 | --- | --- | --- | --- |
-| `0:00–0:30` | Harshini | Title / Problem slide or Header | *"Traditional RAG chatbots give citations, but citations alone don't prove accuracy. TrueScholar audits every AI answer before delivery."* |
-| `0:30–1:15` | Harshini | **Student AI Chat** → Sign in (`Student Demo`) → Ask *"Who created Python and when was it first released?"* | *"Our PS7 backend runs hybrid dense + BM25 search, generates a cited answer, and automatically sends it to Sneha's PS2 `/verify` engine — under 1 second, 100% offline."* |
-| `1:15–1:55` | Harshini | Toggle **Demo: Simulate Hallucination** → Ask *"What is the minimum attendance required for university exams?"* | *"Even when the generator drifts to a wrong policy or invents `[FAKE-DOC-999]`, PS2 catches it instantly — red highlights, source proof, zero blind trust."* |
-| `1:55–2:55` | Sneha | **PS2 Verify Lab** → Click Scenarios **2 (Contradiction)**, **4 (Unverifiable)**, and **6 (Cross-Source Conflict)** → Click highlighted span | *"Every score is explainable: DeBERTa-v3 NLI entailment/neutral/contradiction probabilities, exact source page, transparent formula bar chart — and notice Scenario 4 says `Unverifiable`, NOT falsely `Fabricated`."* |
-| `2:55–3:30` | Sneha | **Evaluation Metrics** tab + **Models & Health** tab | *"Measured on 36 manually reviewed cases with zero paid APIs: **95.0% Hallucination F1**, **100% Recall**, **91.7% Contradiction Accuracy**, **279.6 ms mean latency** — 35x faster than the 10-second SLA."* |
-| `3:30–4:00` | Harshini | **Faculty Audit** (approve/flag a flagged answer) & **Admin Console** | *"Faculty can audit and upload new course PDFs straight into the index; Admins monitor users, index health, and offline sovereignty. That is Ask. Verify. Trust."* |
+| `0:00–0:30` | **Varsha** | Header / Overview | *"Traditional RAG chatbots give citations, but citations alone don't prove accuracy. TrueScholar audits every AI answer before a student trusts it — 100% offline, zero paid APIs."* |
+| `0:30–1:15` | **Varsha** | **AI Chat (PS7+PS2)** → Sign in (`Student Demo`) → Ask *"Who created Python and when was it first released?"* | *"Our PS7 backend runs hybrid FAISS + BM25 search over college notes, generates a cited answer, and automatically sends it to Sneha's PS2 `/verify` engine before delivery."* |
+| `1:15–1:55` | **Varsha** | Toggle **Demo: Simulate Hallucination** → Ask *"What is the minimum attendance required for university exams?"* | *"Even when the generator drifts to a wrong policy or invents `[FAKE-DOC-999]`, TrueScholar catches it live in under 2 seconds with red highlights and source proof."* |
+| `1:55–2:55` | **Sneha** | **PS2 Verify Lab** → Click Scenarios **2 (Direct Contradiction)**, **4 (Unverifiable)**, and **6 (Cross-Source Conflict)** → Click highlighted span | *"Every score is explainable: DeBERTa-v3 NLI entailment/neutral/contradiction probabilities, exact source page, transparent formula bar chart — and notice Scenario 4 says `Unverifiable`, NOT falsely `Fabricated`."* |
+| `2:55–3:30` | **Sneha** | **Metrics** tab + **Health** tab | *"Measured on 36 manually reviewed cases with zero paid APIs: **95.0% Hallucination F1**, **100% Recall**, **91.7% Contradiction Accuracy**, **279.6 ms mean latency** — 35x faster than the 10-second SLA."* |
+| `3:30–4:00` | **Varsha** | **Faculty Audit** (PDF upload + Approve/Flag) & **Admin** tab | *"Faculty can upload new course PDFs straight into the index and audit flagged answers; Admins manage users and verify offline model health. That is Ask. Verify. Trust."* |
 
 ---
 
