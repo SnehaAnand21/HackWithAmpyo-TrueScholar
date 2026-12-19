@@ -3,9 +3,16 @@
 > **"Ask. Verify. Trust."** — *Every AI answer is audited before delivery.*  
 > **HackWithAMYPO 2026 Grand Finale (21 Dec 2026, SREC Coimbatore)**  
 > **Team Pacers** — Easwari Engineering College  
-> **Members:** Harshini Kishore · Sneha A · Varsha B Kishan  
-> **Developer 2 (PS2 Verification Engine):** Sneha A — *AI Reliability, Hallucination Detection & Explainability Engineer*  
+> **Grand Finale Presenters:** Sneha A (Lead — PS2 Verification Engine) · Varsha B Kishan (Co-Presenter — PS7 Portal & Demo)  
+> *(Stage 1/2 collaborator: Harshini Kishore)*  
 > **Problem Statements:** PS2 (*AI Hallucination Detection & Reliability Scoring*) + PS7 (*Local Database Question Answering*)
+
+### Quick Links for Judges
+- **Live Interactive Showcase (Offline-Ready GitHub Pages):** https://snehaanand21.github.io/HackWithAmpyo-TrueScholar/
+- **Grand Finale Presentation Deck (`.pptx`):** [docs/TrueScholar_Grand_Finale_2026.pptx](docs/TrueScholar_Grand_Finale_2026.pptx)
+- **Measured Benchmark Report (`97.4%` Hallucination F1 · `0.0%` Trustworthy FPR):** [reports/EVALUATION_REPORT.md](reports/EVALUATION_REPORT.md)
+- **Architecture Diagram (PDF):** [docs/architecture_diagram.pdf](docs/architecture_diagram.pdf)
+- **Pitch Script & Judge Q&A:** [docs/FINAL_ROUND_PITCH_AND_QA.md](docs/FINAL_ROUND_PITCH_AND_QA.md)
 
 ---
 

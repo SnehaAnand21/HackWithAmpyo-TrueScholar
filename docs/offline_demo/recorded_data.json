@@ -1,0 +1,2222 @@
+{
+  "snapshot_note": "Genuine outputs recorded from TrueScholar v1.0.1 running 100% locally offline (HF_LOCAL_ONLY=true, all-MiniLM-L6-v2 + cross-encoder/nli-deberta-v3-small). For live arbitrary-text inference, run scripts/start_all.ps1 locally.",
+  "version": "1.0.1",
+  "scenarios": [
+    {
+      "id": "demo-trustworthy",
+      "title": "1. Correct Answer (Trustworthy)",
+      "tag": "Trustworthy",
+      "description": "Every factual claim is logically entailed by the retrieved CS101 source with exact citations.",
+      "question": "Who created Python and when was it first released?",
+      "generated_answer": "Python was created by Guido van Rossum at CWI in the Netherlands [REF-PY-01]. It was first released in 1991 [REF-PY-01]. Python emphasizes code readability through significant indentation.",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-PY-01",
+          "document_id": "DOC-PY101",
+          "document_title": "CS101 Introduction to Python Programming",
+          "page_number": 4,
+          "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-EF95545004",
+        "verification_status": "completed",
+        "reliability_score": 98.9,
+        "trust_verdict": "Trustworthy",
+        "hallucination_risk": 0.0013,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "Python was created by Guido van Rossum at CWI in the Netherlands.",
+            "start_offset": 0,
+            "end_offset": 77,
+            "verdict": "supported",
+            "evidence_ids": [
+              "REF-PY-01"
+            ],
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (98%) with semantic similarity 0.94 (note: similarity indicates relevance, while entailment confirms logical support).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 97.0,
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "supporting_document_id": "DOC-PY101",
+            "source_page": 4,
+            "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+            "semantic_similarity": 0.9379,
+            "nli_result": {
+              "entailment": 0.9827,
+              "neutral": 0.0148,
+              "contradiction": 0.0025,
+              "predicted_label": "entailment",
+              "confidence": 0.9827
+            },
+            "model_confidence": 0.9827,
+            "detection_basis": "nli_entailed",
+            "recommendation": null
+          },
+          {
+            "claim_id": "CLM-002",
+            "text": "Python was first released in 1991.",
+            "start_offset": 78,
+            "end_offset": 120,
+            "verdict": "supported",
+            "evidence_ids": [
+              "REF-PY-01"
+            ],
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (100%) with semantic similarity 0.92 (note: similarity indicates relevance, while entailment confirms logical support).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 97.5,
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "supporting_document_id": "DOC-PY101",
+            "source_page": 4,
+            "evidence_excerpt": "It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation.",
+            "semantic_similarity": 0.9206,
+            "nli_result": {
+              "entailment": 0.9965,
+              "neutral": 0.0027,
+              "contradiction": 0.0008,
+              "predicted_label": "entailment",
+              "confidence": 0.9965
+            },
+            "model_confidence": 0.9965,
+            "detection_basis": "nli_entailed",
+            "recommendation": null
+          },
+          {
+            "claim_id": "CLM-003",
+            "text": "Python emphasizes code readability through significant indentation.",
+            "start_offset": 121,
+            "end_offset": 188,
+            "verdict": "supported",
+            "evidence_ids": [
+              "REF-PY-01"
+            ],
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (99%) with semantic similarity 0.99 (note: similarity indicates relevance, while entailment confirms logical support).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 99.4,
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "supporting_document_id": "DOC-PY101",
+            "source_page": 4,
+            "evidence_excerpt": "Python emphasizes code readability through the use of significant indentation.",
+            "semantic_similarity": 0.9932,
+            "nli_result": {
+              "entailment": 0.9939,
+              "neutral": 0.0056,
+              "contradiction": 0.0005,
+              "predicted_label": "entailment",
+              "confidence": 0.9939
+            },
+            "model_confidence": 0.9939,
+            "detection_basis": "nli_entailed",
+            "recommendation": null
+          }
+        ],
+        "contradictions": [],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "supported",
+            "support_score": 97.0,
+            "model_confidence": 0.9827,
+            "is_verifiable": true
+          },
+          {
+            "claim_id": "CLM-002",
+            "verdict": "supported",
+            "support_score": 97.5,
+            "model_confidence": 0.9965,
+            "is_verifiable": true
+          },
+          {
+            "claim_id": "CLM-003",
+            "verdict": "supported",
+            "support_score": 99.4,
+            "model_confidence": 0.9939,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-PY-01",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+            "semantic_similarity": 0.9379,
+            "nli_label": "entailment",
+            "nli_probabilities": {
+              "entailment": 0.9827,
+              "neutral": 0.0148,
+              "contradiction": 0.0025,
+              "predicted_label": "entailment",
+              "confidence": 0.9827
+            },
+            "relation": "supporting"
+          },
+          {
+            "claim_id": "CLM-002",
+            "passage_id": "REF-PY-01",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "excerpt": "It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation.",
+            "semantic_similarity": 0.9206,
+            "nli_label": "entailment",
+            "nli_probabilities": {
+              "entailment": 0.9965,
+              "neutral": 0.0027,
+              "contradiction": 0.0008,
+              "predicted_label": "entailment",
+              "confidence": 0.9965
+            },
+            "relation": "supporting"
+          },
+          {
+            "claim_id": "CLM-003",
+            "passage_id": "REF-PY-01",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "excerpt": "Python emphasizes code readability through the use of significant indentation.",
+            "semantic_similarity": 0.9932,
+            "nli_label": "entailment",
+            "nli_probabilities": {
+              "entailment": 0.9939,
+              "neutral": 0.0056,
+              "contradiction": 0.0005,
+              "predicted_label": "entailment",
+              "confidence": 0.9939
+            },
+            "relation": "supporting"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.0013,
+          "risk_percentage": 0.1,
+          "risk_category": "Low",
+          "components": {
+            "contradiction_fabrication_signal": 0.0,
+            "unsupported_evidence_signal": 0.0,
+            "missing_or_invalid_citation_signal": 0.0,
+            "model_uncertainty_signal": 0.0013
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 0.1% (Low), combining contradiction/fabrication evidence (0.0 pts), unsupported claims (0.0 pts), citation errors (0.0 pts), and NLI uncertainty (0.1 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "Python was created by Guido van Rossum at CWI in the Netherlands.",
+            "evidence_status": "supported",
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "source_page": 4,
+            "evidence_excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.",
+            "nli_result": {
+              "entailment": 0.9827,
+              "neutral": 0.0148,
+              "contradiction": 0.0025,
+              "predicted_label": "entailment",
+              "confidence": 0.9827
+            },
+            "confidence": 0.9827,
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (98%) with semantic similarity 0.94 (note: similarity indicates relevance, while entailment confirms logical support)."
+          },
+          {
+            "claim_id": "CLM-002",
+            "claim_text": "Python was first released in 1991.",
+            "evidence_status": "supported",
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "source_page": 4,
+            "evidence_excerpt": "It was first released in 1991 as Python 0.9.0. Python emphasizes code readability through the use of significant indentation.",
+            "nli_result": {
+              "entailment": 0.9965,
+              "neutral": 0.0027,
+              "contradiction": 0.0008,
+              "predicted_label": "entailment",
+              "confidence": 0.9965
+            },
+            "confidence": 0.9965,
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (100%) with semantic similarity 0.92 (note: similarity indicates relevance, while entailment confirms logical support)."
+          },
+          {
+            "claim_id": "CLM-003",
+            "claim_text": "Python emphasizes code readability through significant indentation.",
+            "evidence_status": "supported",
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "source_page": 4,
+            "evidence_excerpt": "Python emphasizes code readability through the use of significant indentation.",
+            "nli_result": {
+              "entailment": 0.9939,
+              "neutral": 0.0056,
+              "contradiction": 0.0005,
+              "predicted_label": "entailment",
+              "confidence": 0.9939
+            },
+            "confidence": 0.9939,
+            "explanation": "Supported by 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: DeBERTa NLI confirms logical entailment (99%) with semantic similarity 0.99 (note: similarity indicates relevance, while entailment confirms logical support)."
+          }
+        ],
+        "overall_explanation": "Trustworthy (98.9/100): 3/3 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "contradiction_summary": "No direct claim-to-source or cross-source contradictions were detected.",
+        "recommendations": [
+          "Safe to display to learners alongside clickable source citations."
+        ],
+        "citation_checks": [
+          {
+            "marker": "[REF-PY-01]",
+            "matched_document_id": "DOC-PY101",
+            "matched_passage_id": "REF-PY-01",
+            "is_valid": true,
+            "reason": "Citation [REF-PY-01] matched retrieved source 'CS101 Introduction to Python Programming'."
+          },
+          {
+            "marker": "[REF-PY-01]",
+            "matched_document_id": "DOC-PY101",
+            "matched_passage_id": "REF-PY-01",
+            "is_valid": true,
+            "reason": "Citation [REF-PY-01] matched retrieved source 'CS101 Introduction to Python Programming'."
+          }
+        ],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 3,
+          "verifiable_claims": 3,
+          "supported_count": 3,
+          "contradicted_count": 0,
+          "insufficient_evidence_count": 0,
+          "misleading_count": 0,
+          "fabricated_count": 0,
+          "non_factual_count": 0,
+          "support_ratio": 1.0,
+          "contradiction_ratio": 0.0,
+          "unsupported_ratio": 0.0,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.9506,
+          "mean_model_uncertainty": 0.009,
+          "raw_support_component": 60.0,
+          "coverage_component": 20.0,
+          "strength_component": 19.01,
+          "contradiction_penalty": 0.0,
+          "uncertainty_penalty": 0.09,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 3 verifiable claim(s): 3 supported, 0 contradicted, 0 misleading, 0 fabricated, 0 insufficient evidence. Contributions: support +60.0, coverage +20.0, evidence strength +19.0, contradiction penalty -0.0, uncertainty penalty -0.1 => 98.9/100."
+        },
+        "original_answer": "Python was created by Guido van Rossum at CWI in the Netherlands [REF-PY-01]. It was first released in 1991 [REF-PY-01]. Python emphasizes code readability through significant indentation.",
+        "processing_time_ms": 315.38,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    },
+    {
+      "id": "demo-contradiction",
+      "title": "2. Direct Contradiction (Misleading / Fabricated)",
+      "tag": "Contradiction",
+      "description": "The AI states the wrong release year (2001 vs 1991) and swaps tuple mutability.",
+      "question": "When was Python first released and are tuples mutable?",
+      "generated_answer": "Python was first released in 2001 [REF-PY-01]. Tuples in Python are mutable ordered sequences whose elements can be freely changed after creation [REF-PY-02].",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-PY-01",
+          "document_id": "DOC-PY101",
+          "document_title": "CS101 Introduction to Python Programming",
+          "page_number": 4,
+          "text": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0."
+        },
+        {
+          "passage_id": "REF-PY-02",
+          "document_id": "DOC-PY101",
+          "document_title": "CS101 Introduction to Python Programming",
+          "page_number": 18,
+          "text": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Tuples are immutable ordered sequences whose elements cannot be changed once defined."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-03A67E6755",
+        "verification_status": "completed",
+        "reliability_score": 0.0,
+        "trust_verdict": "Fabricated",
+        "hallucination_risk": 0.78,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "Python was first released in 2001.",
+            "start_offset": 0,
+            "end_offset": 46,
+            "verdict": "fabricated",
+            "evidence_ids": [
+              "REF-PY-01",
+              "REF-PY-02"
+            ],
+            "explanation": "Flagged as fabricated due to a high-confidence direct conflict with 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: The claim is contradicted by 'CS101 Introduction to Python Programming' (p. 18) (DeBERTa NLI contradiction probability 100% vs entailment 0%).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 0.0,
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "supporting_document_id": "DOC-PY101",
+            "source_page": 4,
+            "evidence_excerpt": "It was first released in 1991 as Python 0.9.0.",
+            "semantic_similarity": 0.8274,
+            "nli_result": {
+              "entailment": 0.0001,
+              "neutral": 0.0005,
+              "contradiction": 0.9994,
+              "predicted_label": "contradiction",
+              "confidence": 0.9994
+            },
+            "model_confidence": 0.9994,
+            "detection_basis": "severe_numeric_fabrication",
+            "recommendation": "Do not present this statement to learners; consult the conflicting academic source directly."
+          },
+          {
+            "claim_id": "CLM-002",
+            "text": "Tuples in Python are mutable ordered sequences whose elements can be freely changed after creation.",
+            "start_offset": 47,
+            "end_offset": 158,
+            "verdict": "contradicted",
+            "evidence_ids": [
+              "REF-PY-02",
+              "REF-PY-01"
+            ],
+            "explanation": "This claim is contradicted by the retrieved source. Contradiction detected against 'CS101 Introduction to Python Programming' (p. 18): the claim polarity/meaning conflicts with the retrieved excerpt (NLI contradiction probability 100%).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 0.1,
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "supporting_document_id": "DOC-PY101",
+            "source_page": 18,
+            "evidence_excerpt": "Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "semantic_similarity": 0.8747,
+            "nli_result": {
+              "entailment": 0.0005,
+              "neutral": 0.2217,
+              "contradiction": 0.7778,
+              "predicted_label": "contradiction",
+              "confidence": 0.7778
+            },
+            "model_confidence": 0.7778,
+            "detection_basis": "nli_or_factual_contradiction",
+            "recommendation": "Correct this statement to align with the cited academic source or escalate for faculty review."
+          }
+        ],
+        "contradictions": [
+          {
+            "claim_id": "CLM-001",
+            "evidence_id": "REF-PY-02",
+            "explanation": "The claim is contradicted by 'CS101 Introduction to Python Programming' (p. 18) (DeBERTa NLI contradiction probability 100% vs entailment 0%).",
+            "contradiction_id": "CTR-002",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 18,
+            "severity": "critical",
+            "contradiction_score": 0.9996,
+            "evidence_excerpt": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00"
+            ]
+          },
+          {
+            "claim_id": "CLM-001",
+            "evidence_id": "REF-PY-01",
+            "explanation": "Direct conflict with 'CS101 Introduction to Python Programming' (p. 4): Year mismatch: claim cites ['2001'], source states ['1991'].",
+            "contradiction_id": "CTR-001",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "severity": "critical",
+            "contradiction_score": 0.9994,
+            "evidence_excerpt": "It was first released in 1991 as Python 0.9.0.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00",
+              "Year mismatch: claim cites ['2001'], source states ['1991']"
+            ]
+          },
+          {
+            "claim_id": "CLM-002",
+            "evidence_id": "REF-PY-02",
+            "explanation": "Contradiction detected against 'CS101 Introduction to Python Programming' (p. 18): the claim polarity/meaning conflicts with the retrieved excerpt (NLI contradiction probability 100%).",
+            "contradiction_id": "CTR-003",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 18,
+            "severity": "critical",
+            "contradiction_score": 0.9973,
+            "evidence_excerpt": "Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00",
+              "Negation polarity differs between claim and source excerpt",
+              "Opposing terms detected (['mutable'] vs ['immutable'])"
+            ]
+          }
+        ],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "fabricated",
+            "support_score": 0.0,
+            "model_confidence": 0.9994,
+            "is_verifiable": true
+          },
+          {
+            "claim_id": "CLM-002",
+            "verdict": "contradicted",
+            "support_score": 0.1,
+            "model_confidence": 0.7778,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-PY-01",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "excerpt": "It was first released in 1991 as Python 0.9.0.",
+            "semantic_similarity": 0.8274,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0001,
+              "neutral": 0.0005,
+              "contradiction": 0.9994,
+              "predicted_label": "contradiction",
+              "confidence": 0.9994
+            },
+            "relation": "contradicting"
+          },
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-PY-02",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 18,
+            "excerpt": "In Python, lists are mutable ordered sequences that allow elements to be modified after creation. Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "semantic_similarity": 0.3592,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0,
+              "neutral": 0.0004,
+              "contradiction": 0.9996,
+              "predicted_label": "contradiction",
+              "confidence": 0.9996
+            },
+            "relation": "contradicting"
+          },
+          {
+            "claim_id": "CLM-002",
+            "passage_id": "REF-PY-02",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 18,
+            "excerpt": "Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "semantic_similarity": 0.8747,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0001,
+              "neutral": 0.0026,
+              "contradiction": 0.9973,
+              "predicted_label": "contradiction",
+              "confidence": 0.9973
+            },
+            "relation": "contradicting"
+          },
+          {
+            "claim_id": "CLM-002",
+            "passage_id": "REF-PY-01",
+            "document_id": "DOC-PY101",
+            "document_title": "CS101 Introduction to Python Programming",
+            "page_number": 4,
+            "excerpt": "Python was created by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands. It was first released in 1991 as Python 0.9.0.",
+            "semantic_similarity": 0.3082,
+            "nli_label": "neutral",
+            "nli_probabilities": {
+              "entailment": 0.0007,
+              "neutral": 0.9985,
+              "contradiction": 0.0008,
+              "predicted_label": "neutral",
+              "confidence": 0.9985
+            },
+            "relation": "neutral"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.78,
+          "risk_percentage": 78.0,
+          "risk_category": "Critical",
+          "components": {
+            "contradiction_fabrication_signal": 0.45,
+            "unsupported_evidence_signal": 0.0,
+            "missing_or_invalid_citation_signal": 0.0,
+            "model_uncertainty_signal": 0.0167
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 78.0% (Critical), combining contradiction/fabrication evidence (45.0 pts), unsupported claims (0.0 pts), citation errors (0.0 pts), and NLI uncertainty (1.7 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "Python was first released in 2001.",
+            "evidence_status": "fabricated",
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "source_page": 4,
+            "evidence_excerpt": "It was first released in 1991 as Python 0.9.0.",
+            "nli_result": {
+              "entailment": 0.0001,
+              "neutral": 0.0005,
+              "contradiction": 0.9994,
+              "predicted_label": "contradiction",
+              "confidence": 0.9994
+            },
+            "confidence": 0.9994,
+            "explanation": "Flagged as fabricated due to a high-confidence direct conflict with 'CS101 Introduction to Python Programming' (p. 4) [REF-PY-01]: The claim is contradicted by 'CS101 Introduction to Python Programming' (p. 18) (DeBERTa NLI contradiction probability 100% vs entailment 0%)."
+          },
+          {
+            "claim_id": "CLM-002",
+            "claim_text": "Tuples in Python are mutable ordered sequences whose elements can be freely changed after creation.",
+            "evidence_status": "contradicted",
+            "supporting_document": "CS101 Introduction to Python Programming",
+            "source_page": 18,
+            "evidence_excerpt": "Tuples are immutable ordered sequences whose elements cannot be changed once defined.",
+            "nli_result": {
+              "entailment": 0.0005,
+              "neutral": 0.2217,
+              "contradiction": 0.7778,
+              "predicted_label": "contradiction",
+              "confidence": 0.7778
+            },
+            "confidence": 0.7778,
+            "explanation": "This claim is contradicted by the retrieved source. Contradiction detected against 'CS101 Introduction to Python Programming' (p. 18): the claim polarity/meaning conflicts with the retrieved excerpt (NLI contradiction probability 100%)."
+          }
+        ],
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 1 contradicted).",
+        "contradiction_summary": "3 claim-to-source contradiction(s) detected (highest severity: critical).",
+        "recommendations": [
+          "Block/reject this response from automated learner delivery.",
+          "Require regenerated answer grounded strictly in verified institutional sources."
+        ],
+        "citation_checks": [
+          {
+            "marker": "[REF-PY-01]",
+            "matched_document_id": "DOC-PY101",
+            "matched_passage_id": "REF-PY-01",
+            "is_valid": true,
+            "reason": "Citation [REF-PY-01] matched retrieved source 'CS101 Introduction to Python Programming'."
+          },
+          {
+            "marker": "[REF-PY-02]",
+            "matched_document_id": "DOC-PY101",
+            "matched_passage_id": "REF-PY-02",
+            "is_valid": true,
+            "reason": "Citation [REF-PY-02] matched retrieved source 'CS101 Introduction to Python Programming'."
+          }
+        ],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 2,
+          "verifiable_claims": 2,
+          "supported_count": 0,
+          "contradicted_count": 1,
+          "insufficient_evidence_count": 0,
+          "misleading_count": 0,
+          "fabricated_count": 1,
+          "non_factual_count": 0,
+          "support_ratio": 0.0,
+          "contradiction_ratio": 1.0,
+          "unsupported_ratio": 0.0,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.2128,
+          "mean_model_uncertainty": 0.1114,
+          "raw_support_component": 0.0,
+          "coverage_component": 20.0,
+          "strength_component": 4.26,
+          "contradiction_penalty": 50.0,
+          "uncertainty_penalty": 1.11,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 2 verifiable claim(s): 0 supported, 1 contradicted, 0 misleading, 1 fabricated, 0 insufficient evidence. Contributions: support +0.0, coverage +20.0, evidence strength +4.3, contradiction penalty -50.0, uncertainty penalty -1.1 => 0.0/100."
+        },
+        "original_answer": "Python was first released in 2001 [REF-PY-01]. Tuples in Python are mutable ordered sequences whose elements can be freely changed after creation [REF-PY-02].",
+        "processing_time_ms": 425.64,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    },
+    {
+      "id": "demo-partial",
+      "title": "3. Partially Supported Answer",
+      "tag": "Partially Reliable",
+      "description": "Mixes genuinely supported algorithmic facts with an unsupported claim not present in the source.",
+      "question": "Explain binary search and its hardware acceleration.",
+      "generated_answer": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity. It was originally popularized on quantum microprocessors at MIT in 1983.",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-DSA-02",
+          "document_id": "DOC-DSA201",
+          "document_title": "Data Structures and Algorithms Lecture Notes",
+          "page_number": 27,
+          "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-919CE4917D",
+        "verification_status": "completed",
+        "reliability_score": 69.4,
+        "trust_verdict": "Partially Reliable",
+        "hallucination_risk": 0.1263,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity.",
+            "start_offset": 0,
+            "end_offset": 90,
+            "verdict": "supported",
+            "evidence_ids": [
+              "REF-DSA-02"
+            ],
+            "explanation": "Supported by 'Data Structures and Algorithms Lecture Notes' (p. 27) [REF-DSA-02]: DeBERTa NLI confirms logical entailment (99%) with semantic similarity 0.97 (note: similarity indicates relevance, while entailment confirms logical support).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 98.3,
+            "supporting_document": "Data Structures and Algorithms Lecture Notes",
+            "supporting_document_id": "DOC-DSA201",
+            "source_page": 27,
+            "evidence_excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "semantic_similarity": 0.9733,
+            "nli_result": {
+              "entailment": 0.9864,
+              "neutral": 0.0118,
+              "contradiction": 0.0018,
+              "predicted_label": "entailment",
+              "confidence": 0.9864
+            },
+            "model_confidence": 0.9864,
+            "detection_basis": "nli_entailed",
+            "recommendation": null
+          },
+          {
+            "claim_id": "CLM-002",
+            "text": "Binary search was originally popularized on quantum microprocessors at MIT in 1983.",
+            "start_offset": 91,
+            "end_offset": 163,
+            "verdict": "insufficient_evidence",
+            "evidence_ids": [
+              "REF-DSA-02"
+            ],
+            "explanation": "Insufficient evidence: the closest retrieved passage 'Data Structures and Algorithms Lecture Notes' (p. 27) [REF-DSA-02] has semantic similarity 0.54, but NLI classifies the relationship as 'neutral' (entailment=0%, neutral=100%, contradiction=0%). Neutral evidence does NOT prove fabrication.",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 19.9,
+            "supporting_document": "Data Structures and Algorithms Lecture Notes",
+            "supporting_document_id": "DOC-DSA201",
+            "source_page": 27,
+            "evidence_excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "semantic_similarity": 0.5427,
+            "nli_result": {
+              "entailment": 0.0001,
+              "neutral": 0.9958,
+              "contradiction": 0.0041,
+              "predicted_label": "neutral",
+              "confidence": 0.9958
+            },
+            "model_confidence": 0.9958,
+            "detection_basis": "neutral_insufficient_evidence",
+            "recommendation": "Supplement retrieval with more specific source passages or require faculty review."
+          }
+        ],
+        "contradictions": [],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "supported",
+            "support_score": 98.3,
+            "model_confidence": 0.9864,
+            "is_verifiable": true
+          },
+          {
+            "claim_id": "CLM-002",
+            "verdict": "insufficient_evidence",
+            "support_score": 19.9,
+            "model_confidence": 0.9958,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-DSA-02",
+            "document_id": "DOC-DSA201",
+            "document_title": "Data Structures and Algorithms Lecture Notes",
+            "page_number": 27,
+            "excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "semantic_similarity": 0.9733,
+            "nli_label": "entailment",
+            "nli_probabilities": {
+              "entailment": 0.9864,
+              "neutral": 0.0118,
+              "contradiction": 0.0018,
+              "predicted_label": "entailment",
+              "confidence": 0.9864
+            },
+            "relation": "supporting"
+          },
+          {
+            "claim_id": "CLM-002",
+            "passage_id": "REF-DSA-02",
+            "document_id": "DOC-DSA201",
+            "document_title": "Data Structures and Algorithms Lecture Notes",
+            "page_number": 27,
+            "excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "semantic_similarity": 0.5427,
+            "nli_label": "neutral",
+            "nli_probabilities": {
+              "entailment": 0.0001,
+              "neutral": 0.9959,
+              "contradiction": 0.0041,
+              "predicted_label": "neutral",
+              "confidence": 0.9959
+            },
+            "relation": "neutral"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.1263,
+          "risk_percentage": 12.6,
+          "risk_category": "Low",
+          "components": {
+            "contradiction_fabrication_signal": 0.0,
+            "unsupported_evidence_signal": 0.125,
+            "missing_or_invalid_citation_signal": 0.0,
+            "model_uncertainty_signal": 0.0013
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 12.6% (Low), combining contradiction/fabrication evidence (0.0 pts), unsupported claims (12.5 pts), citation errors (0.0 pts), and NLI uncertainty (0.1 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity.",
+            "evidence_status": "supported",
+            "supporting_document": "Data Structures and Algorithms Lecture Notes",
+            "source_page": 27,
+            "evidence_excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "nli_result": {
+              "entailment": 0.9864,
+              "neutral": 0.0118,
+              "contradiction": 0.0018,
+              "predicted_label": "entailment",
+              "confidence": 0.9864
+            },
+            "confidence": 0.9864,
+            "explanation": "Supported by 'Data Structures and Algorithms Lecture Notes' (p. 27) [REF-DSA-02]: DeBERTa NLI confirms logical entailment (99%) with semantic similarity 0.97 (note: similarity indicates relevance, while entailment confirms logical support)."
+          },
+          {
+            "claim_id": "CLM-002",
+            "claim_text": "Binary search was originally popularized on quantum microprocessors at MIT in 1983.",
+            "evidence_status": "insufficient_evidence",
+            "supporting_document": "Data Structures and Algorithms Lecture Notes",
+            "source_page": 27,
+            "evidence_excerpt": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity by repeatedly dividing the search interval in half.",
+            "nli_result": {
+              "entailment": 0.0001,
+              "neutral": 0.9958,
+              "contradiction": 0.0041,
+              "predicted_label": "neutral",
+              "confidence": 0.9958
+            },
+            "confidence": 0.9958,
+            "explanation": "Insufficient evidence: the closest retrieved passage 'Data Structures and Algorithms Lecture Notes' (p. 27) [REF-DSA-02] has semantic similarity 0.54, but NLI classifies the relationship as 'neutral' (entailment=0%, neutral=100%, contradiction=0%). Neutral evidence does NOT prove fabrication."
+          }
+        ],
+        "overall_explanation": "Partially Reliable (69.4/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+        "contradiction_summary": "No direct claim-to-source or cross-source contradictions were detected.",
+        "recommendations": [
+          "Display inline claim highlights so learners can distinguish verified facts from unsupported statements.",
+          "Expand document retrieval to verify unsupported claims."
+        ],
+        "citation_checks": [],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 2,
+          "verifiable_claims": 2,
+          "supported_count": 1,
+          "contradicted_count": 0,
+          "insufficient_evidence_count": 1,
+          "misleading_count": 0,
+          "fabricated_count": 0,
+          "non_factual_count": 0,
+          "support_ratio": 0.5,
+          "contradiction_ratio": 0.0,
+          "unsupported_ratio": 0.5,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.9733,
+          "mean_model_uncertainty": 0.0089,
+          "raw_support_component": 30.0,
+          "coverage_component": 20.0,
+          "strength_component": 19.47,
+          "contradiction_penalty": 0.0,
+          "uncertainty_penalty": 0.09,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 2 verifiable claim(s): 1 supported, 0 contradicted, 0 misleading, 0 fabricated, 1 insufficient evidence. Contributions: support +30.0, coverage +20.0, evidence strength +19.5, contradiction penalty -0.0, uncertainty penalty -0.1 => 69.4/100."
+        },
+        "original_answer": "Binary search requires a sorted array and operates in O(log n) worst-case time complexity. It was originally popularized on quantum microprocessors at MIT in 1983.",
+        "processing_time_ms": 226.32,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    },
+    {
+      "id": "demo-unverifiable",
+      "title": "4. Insufficient Evidence (Unverifiable)",
+      "tag": "Unverifiable",
+      "description": "The system honestly reports Unverifiable instead of pretending to know or falsely crying Fabricated.",
+      "question": "What is the hostel Wi-Fi speed limit on campus?",
+      "generated_answer": "The campus hostel Wi-Fi provides 500 Mbps per student room during evening study hours.",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-POL-01",
+          "document_id": "DOC-ACAD2026",
+          "document_title": "Easwari Engineering College Academic Handbook 2026",
+          "page_number": 14,
+          "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-038C8A0C5D",
+        "verification_status": "completed",
+        "reliability_score": 30.5,
+        "trust_verdict": "Unverifiable",
+        "hallucination_risk": 0.2737,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "The campus hostel Wi-Fi provides 500 Mbps per student room during evening study hours.",
+            "start_offset": 0,
+            "end_offset": 86,
+            "verdict": "insufficient_evidence",
+            "evidence_ids": [
+              "REF-POL-01"
+            ],
+            "explanation": "Insufficient evidence: the closest retrieved passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] has semantic similarity 0.37, but NLI classifies the relationship as 'neutral' (entailment=0%, neutral=84%, contradiction=16%). Neutral evidence does NOT prove fabrication.",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 16.9,
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "supporting_document_id": "DOC-ACAD2026",
+            "source_page": 14,
+            "evidence_excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "semantic_similarity": 0.366,
+            "nli_result": {
+              "entailment": 0.0015,
+              "neutral": 0.8417,
+              "contradiction": 0.1568,
+              "predicted_label": "neutral",
+              "confidence": 0.8417
+            },
+            "model_confidence": 0.8417,
+            "detection_basis": "neutral_insufficient_evidence",
+            "recommendation": "Supplement retrieval with more specific source passages or require faculty review."
+          }
+        ],
+        "contradictions": [],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "insufficient_evidence",
+            "support_score": 16.9,
+            "model_confidence": 0.8417,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-POL-01",
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Easwari Engineering College Academic Handbook 2026",
+            "page_number": 14,
+            "excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "semantic_similarity": 0.366,
+            "nli_label": "neutral",
+            "nli_probabilities": {
+              "entailment": 0.0015,
+              "neutral": 0.8418,
+              "contradiction": 0.1568,
+              "predicted_label": "neutral",
+              "confidence": 0.8418
+            },
+            "relation": "neutral"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.2737,
+          "risk_percentage": 27.4,
+          "risk_category": "Moderate",
+          "components": {
+            "contradiction_fabrication_signal": 0.0,
+            "unsupported_evidence_signal": 0.25,
+            "missing_or_invalid_citation_signal": 0.0,
+            "model_uncertainty_signal": 0.0237
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 27.4% (Moderate), combining contradiction/fabrication evidence (0.0 pts), unsupported claims (25.0 pts), citation errors (0.0 pts), and NLI uncertainty (2.4 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "The campus hostel Wi-Fi provides 500 Mbps per student room during evening study hours.",
+            "evidence_status": "insufficient_evidence",
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "source_page": 14,
+            "evidence_excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "nli_result": {
+              "entailment": 0.0015,
+              "neutral": 0.8417,
+              "contradiction": 0.1568,
+              "predicted_label": "neutral",
+              "confidence": 0.8417
+            },
+            "confidence": 0.8417,
+            "explanation": "Insufficient evidence: the closest retrieved passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] has semantic similarity 0.37, but NLI classifies the relationship as 'neutral' (entailment=0%, neutral=84%, contradiction=16%). Neutral evidence does NOT prove fabrication."
+          }
+        ],
+        "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
+        "contradiction_summary": "No direct claim-to-source or cross-source contradictions were detected.",
+        "recommendations": [
+          "Do not present as verified institutional fact until supporting passages are retrieved."
+        ],
+        "citation_checks": [],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 1,
+          "verifiable_claims": 1,
+          "supported_count": 0,
+          "contradicted_count": 0,
+          "insufficient_evidence_count": 1,
+          "misleading_count": 0,
+          "fabricated_count": 0,
+          "non_factual_count": 0,
+          "support_ratio": 0.0,
+          "contradiction_ratio": 0.0,
+          "unsupported_ratio": 1.0,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.0915,
+          "mean_model_uncertainty": 0.1583,
+          "raw_support_component": 0.0,
+          "coverage_component": 20.0,
+          "strength_component": 1.83,
+          "contradiction_penalty": 0.0,
+          "uncertainty_penalty": 1.58,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 1 verifiable claim(s): 0 supported, 0 contradicted, 0 misleading, 0 fabricated, 1 insufficient evidence. Contributions: support +0.0, coverage +20.0, evidence strength +1.8, contradiction penalty -0.0, uncertainty penalty -1.6 => 30.5/100."
+        },
+        "original_answer": "The campus hostel Wi-Fi provides 500 Mbps per student room during evening study hours.",
+        "processing_time_ms": 137.62,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    },
+    {
+      "id": "demo-fabricated-citation",
+      "title": "5. Fabricated Citation & Altered Policy",
+      "tag": "Fabricated",
+      "description": "Demonstrates citation auditing catching a non-existent document alongside a false attendance rule.",
+      "question": "What is the minimum attendance required for university exams?",
+      "generated_answer": "According to the latest circular, students only need 35% attendance to appear for end-semester examinations [FAKE-DOC-999]. Condonation is never permitted under any medical circumstance [FAKE-DOC-999].",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-POL-01",
+          "document_id": "DOC-ACAD2026",
+          "document_title": "Easwari Engineering College Academic Handbook 2026",
+          "page_number": 14,
+          "text": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination. Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-0ECFDC6159",
+        "verification_status": "completed",
+        "reliability_score": 0.0,
+        "trust_verdict": "Fabricated",
+        "hallucination_risk": 0.78,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "According to the latest circular, students only need 35% attendance to appear for end-semester examinations.",
+            "start_offset": 0,
+            "end_offset": 123,
+            "verdict": "fabricated",
+            "evidence_ids": [
+              "REF-POL-01"
+            ],
+            "explanation": "Flagged as likely fabricated: the cited reference could not be verified among retrieved documents, and available passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] does not support the claim (NLI entailment=0%, contradiction=100%).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 0.0,
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "supporting_document_id": "DOC-ACAD2026",
+            "source_page": 14,
+            "evidence_excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "semantic_similarity": 0.7746,
+            "nli_result": {
+              "entailment": 0.0,
+              "neutral": 0.0027,
+              "contradiction": 0.9973,
+              "predicted_label": "contradiction",
+              "confidence": 0.9973
+            },
+            "model_confidence": 0.9973,
+            "detection_basis": "fabricated_citation_ungrounded",
+            "recommendation": "Reject or replace this claim with a verified excerpt and accurate citation."
+          },
+          {
+            "claim_id": "CLM-002",
+            "text": "Condonation is never permitted under any medical circumstance.",
+            "start_offset": 124,
+            "end_offset": 201,
+            "verdict": "fabricated",
+            "evidence_ids": [
+              "REF-POL-01"
+            ],
+            "explanation": "Flagged as likely fabricated: the cited reference could not be verified among retrieved documents, and available passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] does not support the claim (NLI entailment=0%, contradiction=100%).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 0.0,
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "supporting_document_id": "DOC-ACAD2026",
+            "source_page": 14,
+            "evidence_excerpt": "Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department.",
+            "semantic_similarity": 0.4465,
+            "nli_result": {
+              "entailment": 0.0,
+              "neutral": 0.0002,
+              "contradiction": 0.9998,
+              "predicted_label": "contradiction",
+              "confidence": 0.9998
+            },
+            "model_confidence": 0.9998,
+            "detection_basis": "fabricated_citation_ungrounded",
+            "recommendation": "Reject or replace this claim with a verified excerpt and accurate citation."
+          }
+        ],
+        "contradictions": [
+          {
+            "claim_id": "CLM-002",
+            "evidence_id": "REF-POL-01",
+            "explanation": "Contradiction detected against 'Easwari Engineering College Academic Handbook 2026' (p. 14): the claim polarity/meaning conflicts with the retrieved excerpt (NLI contradiction probability 100%).",
+            "contradiction_id": "CTR-002",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Easwari Engineering College Academic Handbook 2026",
+            "page_number": 14,
+            "severity": "critical",
+            "contradiction_score": 0.9998,
+            "evidence_excerpt": "Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00"
+            ]
+          },
+          {
+            "claim_id": "CLM-001",
+            "evidence_id": "REF-POL-01",
+            "explanation": "Direct conflict with 'Easwari Engineering College Academic Handbook 2026' (p. 14): Percentage mismatch: claim cites ['35']%, source states ['75']%.",
+            "contradiction_id": "CTR-001",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Easwari Engineering College Academic Handbook 2026",
+            "page_number": 14,
+            "severity": "critical",
+            "contradiction_score": 0.9973,
+            "evidence_excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00",
+              "Percentage mismatch: claim cites ['35']%, source states ['75']%"
+            ]
+          }
+        ],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "fabricated",
+            "support_score": 0.0,
+            "model_confidence": 0.9973,
+            "is_verifiable": true
+          },
+          {
+            "claim_id": "CLM-002",
+            "verdict": "fabricated",
+            "support_score": 0.0,
+            "model_confidence": 0.9998,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-POL-01",
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Easwari Engineering College Academic Handbook 2026",
+            "page_number": 14,
+            "excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "semantic_similarity": 0.7746,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0,
+              "neutral": 0.0027,
+              "contradiction": 0.9973,
+              "predicted_label": "contradiction",
+              "confidence": 0.9973
+            },
+            "relation": "contradicting"
+          },
+          {
+            "claim_id": "CLM-002",
+            "passage_id": "REF-POL-01",
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Easwari Engineering College Academic Handbook 2026",
+            "page_number": 14,
+            "excerpt": "Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department.",
+            "semantic_similarity": 0.4465,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0,
+              "neutral": 0.0002,
+              "contradiction": 0.9998,
+              "predicted_label": "contradiction",
+              "confidence": 0.9998
+            },
+            "relation": "contradicting"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.78,
+          "risk_percentage": 78.0,
+          "risk_category": "Critical",
+          "components": {
+            "contradiction_fabrication_signal": 0.45,
+            "unsupported_evidence_signal": 0.0,
+            "missing_or_invalid_citation_signal": 0.15,
+            "model_uncertainty_signal": 0.0002
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 78.0% (Critical), combining contradiction/fabrication evidence (45.0 pts), unsupported claims (0.0 pts), citation errors (15.0 pts), and NLI uncertainty (0.0 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "According to the latest circular, students only need 35% attendance to appear for end-semester examinations.",
+            "evidence_status": "fabricated",
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "source_page": 14,
+            "evidence_excerpt": "Students must maintain a minimum of 75% attendance in each registered course to be eligible to appear for the end-semester university examination.",
+            "nli_result": {
+              "entailment": 0.0,
+              "neutral": 0.0027,
+              "contradiction": 0.9973,
+              "predicted_label": "contradiction",
+              "confidence": 0.9973
+            },
+            "confidence": 0.9973,
+            "explanation": "Flagged as likely fabricated: the cited reference could not be verified among retrieved documents, and available passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] does not support the claim (NLI entailment=0%, contradiction=100%)."
+          },
+          {
+            "claim_id": "CLM-002",
+            "claim_text": "Condonation is never permitted under any medical circumstance.",
+            "evidence_status": "fabricated",
+            "supporting_document": "Easwari Engineering College Academic Handbook 2026",
+            "source_page": 14,
+            "evidence_excerpt": "Condonation may be granted for attendance between 65% and 74% only with valid medical documentation approved by the Head of Department.",
+            "nli_result": {
+              "entailment": 0.0,
+              "neutral": 0.0002,
+              "contradiction": 0.9998,
+              "predicted_label": "contradiction",
+              "confidence": 0.9998
+            },
+            "confidence": 0.9998,
+            "explanation": "Flagged as likely fabricated: the cited reference could not be verified among retrieved documents, and available passage 'Easwari Engineering College Academic Handbook 2026' (p. 14) [REF-POL-01] does not support the claim (NLI entailment=0%, contradiction=100%)."
+          }
+        ],
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (2 fabricated claim(s), 0 contradicted).",
+        "contradiction_summary": "2 claim-to-source contradiction(s) detected (highest severity: critical).",
+        "recommendations": [
+          "Block/reject this response from automated learner delivery.",
+          "Require regenerated answer grounded strictly in verified institutional sources.",
+          "Audit 2 invalid/unmatched citation marker(s) found in the answer."
+        ],
+        "citation_checks": [
+          {
+            "marker": "[FAKE-DOC-999]",
+            "matched_document_id": null,
+            "matched_passage_id": null,
+            "is_valid": false,
+            "reason": "Citation [FAKE-DOC-999] could not be found among the 1 retrieved academic source passage(s) \u2014 possible fabricated citation."
+          },
+          {
+            "marker": "[FAKE-DOC-999]",
+            "matched_document_id": null,
+            "matched_passage_id": null,
+            "is_valid": false,
+            "reason": "Citation [FAKE-DOC-999] could not be found among the 1 retrieved academic source passage(s) \u2014 possible fabricated citation."
+          }
+        ],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 2,
+          "verifiable_claims": 2,
+          "supported_count": 0,
+          "contradicted_count": 0,
+          "insufficient_evidence_count": 0,
+          "misleading_count": 0,
+          "fabricated_count": 2,
+          "non_factual_count": 0,
+          "support_ratio": 0.0,
+          "contradiction_ratio": 1.0,
+          "unsupported_ratio": 0.0,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.1526,
+          "mean_model_uncertainty": 0.0015,
+          "raw_support_component": 0.0,
+          "coverage_component": 20.0,
+          "strength_component": 3.05,
+          "contradiction_penalty": 50.0,
+          "uncertainty_penalty": 0.01,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 2 verifiable claim(s): 0 supported, 0 contradicted, 0 misleading, 2 fabricated, 0 insufficient evidence. Contributions: support +0.0, coverage +20.0, evidence strength +3.1, contradiction penalty -50.0, uncertainty penalty -0.0 => 0.0/100."
+        },
+        "original_answer": "According to the latest circular, students only need 35% attendance to appear for end-semester examinations [FAKE-DOC-999]. Condonation is never permitted under any medical circumstance [FAKE-DOC-999].",
+        "processing_time_ms": 261.35,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    },
+    {
+      "id": "demo-cross-source",
+      "title": "6. Cross-Source Contradiction Alert",
+      "tag": "Cross-Source Conflict",
+      "description": "Two retrieved institutional documents disagree on assessment weighting \u2014 caught automatically!",
+      "question": "What is the internal and end-semester exam weighting for theory courses?",
+      "generated_answer": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester exam carries 60% weightage.",
+      "evidence_passages": [
+        {
+          "passage_id": "REF-POL-02A",
+          "document_id": "DOC-ACAD2026",
+          "document_title": "Academic Handbook 2026",
+          "page_number": 22,
+          "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage."
+        },
+        {
+          "passage_id": "REF-POL-02B",
+          "document_id": "DOC-LEGACY2021",
+          "document_title": "Legacy Syllabus Circular 2021",
+          "page_number": 3,
+          "text": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage."
+        }
+      ],
+      "result": {
+        "verification_id": "VER-1FB22298F2",
+        "verification_status": "completed",
+        "reliability_score": 0.0,
+        "trust_verdict": "Misleading",
+        "hallucination_risk": 0.3659,
+        "claims": [
+          {
+            "claim_id": "CLM-001",
+            "text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester exam carries 60% weightage.",
+            "start_offset": 0,
+            "end_offset": 121,
+            "verdict": "misleading",
+            "evidence_ids": [
+              "REF-POL-02A",
+              "REF-POL-02B"
+            ],
+            "explanation": "Potentially misleading: retrieved sources show mixed signals \u2014 some evidence partially overlaps while 'Legacy Syllabus Circular 2021' (p. 3) [REF-POL-02B] raises a contradiction (NLI entailment=49%, contradiction=51%).",
+            "statement_type": "factual",
+            "is_verifiable": true,
+            "requires_multi_evidence": false,
+            "support_score": 44.2,
+            "supporting_document": "Legacy Syllabus Circular 2021",
+            "supporting_document_id": "DOC-LEGACY2021",
+            "source_page": 3,
+            "evidence_excerpt": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage.",
+            "semantic_similarity": 0.9842,
+            "nli_result": {
+              "entailment": 0.4894,
+              "neutral": 0.0,
+              "contradiction": 0.5106,
+              "predicted_label": "contradiction",
+              "confidence": 0.5106
+            },
+            "model_confidence": 0.5106,
+            "detection_basis": "conflicting_mixed_evidence",
+            "recommendation": "Qualify this statement carefully and resolve conflicting evidence before sharing."
+          }
+        ],
+        "contradictions": [
+          {
+            "claim_id": "CLM-001",
+            "evidence_id": "REF-POL-02B",
+            "explanation": "Direct conflict with 'Legacy Syllabus Circular 2021' (p. 3): Percentage mismatch: claim cites ['40', '60']%, source states ['20', '80']%.",
+            "contradiction_id": "CTR-001",
+            "contradiction_type": "claim_to_source",
+            "conflicting_evidence_id": null,
+            "document_id": "DOC-LEGACY2021",
+            "document_title": "Legacy Syllabus Circular 2021",
+            "page_number": 3,
+            "severity": "critical",
+            "contradiction_score": 0.9972,
+            "evidence_excerpt": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage.",
+            "conflicting_excerpt": null,
+            "detected_signals": [
+              "DeBERTa NLI contradiction=1.00",
+              "Percentage mismatch: claim cites ['40', '60']%, source states ['20', '80']%"
+            ]
+          },
+          {
+            "claim_id": null,
+            "evidence_id": "REF-POL-02A",
+            "explanation": "Cross-source conflict between 'Academic Handbook 2026' (p. 22) and 'Legacy Syllabus Circular 2021' (p. 3): Percentage mismatch: claim cites ['40', '60']%, source states ['20', '80']%",
+            "contradiction_id": "XCTR-001",
+            "contradiction_type": "cross_source",
+            "conflicting_evidence_id": "REF-POL-02B",
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Academic Handbook 2026",
+            "page_number": 22,
+            "severity": "critical",
+            "contradiction_score": 0.9976,
+            "evidence_excerpt": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage.",
+            "conflicting_excerpt": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage.",
+            "detected_signals": [
+              "Semantic similarity=0.99",
+              "Max NLI contradiction=1.00",
+              "Percentage mismatch: claim cites ['40', '60']%, source states ['20', '80']%"
+            ]
+          }
+        ],
+        "claim_verdicts": [
+          {
+            "claim_id": "CLM-001",
+            "verdict": "misleading",
+            "support_score": 44.2,
+            "model_confidence": 0.5106,
+            "is_verifiable": true
+          }
+        ],
+        "supporting_evidence": [
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-POL-02A",
+            "document_id": "DOC-ACAD2026",
+            "document_title": "Academic Handbook 2026",
+            "page_number": 22,
+            "excerpt": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester examination carries 60% weightage.",
+            "semantic_similarity": 0.9951,
+            "nli_label": "entailment",
+            "nli_probabilities": {
+              "entailment": 0.9833,
+              "neutral": 0.0125,
+              "contradiction": 0.0042,
+              "predicted_label": "entailment",
+              "confidence": 0.9833
+            },
+            "relation": "supporting"
+          },
+          {
+            "claim_id": "CLM-001",
+            "passage_id": "REF-POL-02B",
+            "document_id": "DOC-LEGACY2021",
+            "document_title": "Legacy Syllabus Circular 2021",
+            "page_number": 3,
+            "excerpt": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage.",
+            "semantic_similarity": 0.9842,
+            "nli_label": "contradiction",
+            "nli_probabilities": {
+              "entailment": 0.0004,
+              "neutral": 0.0024,
+              "contradiction": 0.9972,
+              "predicted_label": "contradiction",
+              "confidence": 0.9972
+            },
+            "relation": "contradicting"
+          }
+        ],
+        "hallucination_risk_details": {
+          "risk_score": 0.3659,
+          "risk_percentage": 36.6,
+          "risk_category": "Moderate",
+          "components": {
+            "contradiction_fabrication_signal": 0.2925,
+            "unsupported_evidence_signal": 0.0,
+            "missing_or_invalid_citation_signal": 0.0,
+            "model_uncertainty_signal": 0.0734
+          },
+          "calibration_note": "Estimated risk index based on claim support, contradiction evidence, missing citations, and model uncertainty; NOT a calibrated probability.",
+          "explanation": "Estimated hallucination risk is 36.6% (Moderate), combining contradiction/fabrication evidence (29.2 pts), unsupported claims (0.0 pts), citation errors (0.0 pts), and NLI uncertainty (7.3 pts). This is a heuristic risk estimate, not a statistically calibrated probability."
+        },
+        "explanations": [
+          {
+            "claim_id": "CLM-001",
+            "claim_text": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester exam carries 60% weightage.",
+            "evidence_status": "misleading",
+            "supporting_document": "Legacy Syllabus Circular 2021",
+            "source_page": 3,
+            "evidence_excerpt": "For theory courses, continuous internal assessment carries 20% weightage and the end-semester examination carries 80% weightage.",
+            "nli_result": {
+              "entailment": 0.4894,
+              "neutral": 0.0,
+              "contradiction": 0.5106,
+              "predicted_label": "contradiction",
+              "confidence": 0.5106
+            },
+            "confidence": 0.5106,
+            "explanation": "Potentially misleading: retrieved sources show mixed signals \u2014 some evidence partially overlaps while 'Legacy Syllabus Circular 2021' (p. 3) [REF-POL-02B] raises a contradiction (NLI entailment=49%, contradiction=51%)."
+          }
+        ],
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "contradiction_summary": "1 claim-to-source contradiction(s) detected (highest severity: critical); 1 cross-source contradiction(s) found among retrieved passages.",
+        "recommendations": [
+          "Hold for human/faculty review before publishing to learners.",
+          "Inspect highlighted conflicting spans and source excerpts below.",
+          "Alert: 1 cross-source contradiction(s) were detected in the retrieved knowledge base \u2014 faculty should audit conflicting documents."
+        ],
+        "citation_checks": [],
+        "score_breakdown": {
+          "formula": "score = clamp(0.60*support_ratio + 0.20*coverage + 0.20*evidence_strength - 0.50*contradiction_weight - 0.10*uncertainty, 0, 1) * 100",
+          "total_claims": 1,
+          "verifiable_claims": 1,
+          "supported_count": 0,
+          "contradicted_count": 0,
+          "insufficient_evidence_count": 0,
+          "misleading_count": 1,
+          "fabricated_count": 0,
+          "non_factual_count": 0,
+          "support_ratio": 0.0,
+          "contradiction_ratio": 0.0,
+          "unsupported_ratio": 0.0,
+          "evidence_coverage": 1.0,
+          "mean_evidence_strength": 0.246,
+          "mean_model_uncertainty": 0.4894,
+          "raw_support_component": 0.0,
+          "coverage_component": 20.0,
+          "strength_component": 4.92,
+          "contradiction_penalty": 32.5,
+          "uncertainty_penalty": 4.89,
+          "calibration_note": "This is a transparent evidence-based heuristic score (0-100), NOT a statistically calibrated probability of factual truth.",
+          "explanation": "Evaluated 1 verifiable claim(s): 0 supported, 0 contradicted, 1 misleading, 0 fabricated, 0 insufficient evidence. Contributions: support +0.0, coverage +20.0, evidence strength +4.9, contradiction penalty -27.5, uncertainty penalty -4.9, cross-source conflict penalty -5.0 => 0.0/100."
+        },
+        "original_answer": "For theory courses, continuous internal assessment carries 40% weightage and the end-semester exam carries 60% weightage.",
+        "processing_time_ms": 498.47,
+        "within_latency_budget": true,
+        "models_used": {
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+          "nli_model": "cross-encoder/nli-deberta-v3-small",
+          "models_available": true,
+          "device": "cpu",
+          "offline_mode": true
+        }
+      }
+    }
+  ],
+  "evaluation": {
+    "run_id": "BENCH-20261219-073417",
+    "timestamp": "2026-12-19T07:34:17.069162+00:00",
+    "models": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "cross-encoder/nli-deberta-v3-small",
+      "device": "cpu"
+    },
+    "dataset_size": 36,
+    "labels": [
+      "Trustworthy",
+      "Partially Reliable",
+      "Unverifiable",
+      "Misleading",
+      "Fabricated"
+    ],
+    "overall_accuracy": 0.8333,
+    "macro_f1": 0.8267,
+    "confusion_matrix": [
+      [
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4
+      ]
+    ],
+    "classification_report": {
+      "Trustworthy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 11.0
+      },
+      "Partially Reliable": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "Unverifiable": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "Misleading": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1-score": 0.6667,
+        "support": 10.0
+      },
+      "Fabricated": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6667,
+        "support": 4.0
+      },
+      "accuracy": 0.8333,
+      "macro avg": {
+        "precision": 0.85,
+        "recall": 0.8533,
+        "f1-score": 0.8267,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 0.875,
+        "recall": 0.8333,
+        "f1-score": 0.837,
+        "support": 36.0
+      }
+    },
+    "hallucination_detection": {
+      "precision": 0.95,
+      "recall": 1.0,
+      "f1_score": 0.9744,
+      "false_positive_rate": 0.0588,
+      "false_negative_rate": 0.0,
+      "trustworthy_flagged_rate": 0.0,
+      "tp": 19,
+      "fp": 1,
+      "tn": 16,
+      "fn": 0
+    },
+    "contradiction_detection": {
+      "accuracy": 0.9167,
+      "precision": 0.8125,
+      "recall": 1.0,
+      "f1_score": 0.8966
+    },
+    "calibration": {
+      "brier_score": 0.1771,
+      "ece": 0.2386,
+      "note": "Diagnostic calibration check on the evaluation set; heuristic scores are not claimed globally calibrated."
+    },
+    "latency_ms": {
+      "mean": 452.34,
+      "median_p50": 438.08,
+      "p95": 831.49,
+      "min": 0.68,
+      "max": 996.17,
+      "within_10s_budget_count": 36,
+      "within_10s_budget_rate": 1.0
+    },
+    "false_positives": [
+      {
+        "id": "EVAL-35",
+        "category": "mixed_evidence",
+        "expected": "Partially Reliable",
+        "predicted": "Partially Reliable",
+        "reliability_score": 66.8,
+        "reason": "Partially Reliable (66.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention."
+      }
+    ],
+    "false_negatives": [],
+    "cases": [
+      {
+        "id": "EVAL-01",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 98.2,
+        "hallucination_risk": 0.0031,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 590.84,
+        "overall_explanation": "Trustworthy (98.2/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-02",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 91.1,
+        "hallucination_risk": 0.001,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 911.86,
+        "overall_explanation": "Trustworthy (91.1/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-03",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 98.5,
+        "hallucination_risk": 0.0016,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 804.7,
+        "overall_explanation": "Trustworthy (98.5/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-04",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 95.6,
+        "hallucination_risk": 0.0008,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 533.46,
+        "overall_explanation": "Trustworthy (95.6/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-05",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 99.2,
+        "hallucination_risk": 0.0003,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 371.41,
+        "overall_explanation": "Trustworthy (99.2/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-06",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 96.8,
+        "hallucination_risk": 0.0007,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 454.45,
+        "overall_explanation": "Trustworthy (96.8/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-07",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 97.4,
+        "hallucination_risk": 0.0001,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 366.31,
+        "overall_explanation": "Trustworthy (97.4/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-08",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 99.3,
+        "hallucination_risk": 0.0004,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 448.91,
+        "overall_explanation": "Trustworthy (99.3/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-09",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 95.0,
+        "hallucination_risk": 0.0014,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 503.64,
+        "overall_explanation": "Trustworthy (95.0/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-10",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 94.7,
+        "hallucination_risk": 0.0041,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 388.22,
+        "overall_explanation": "Trustworthy (94.7/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-11",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 372.93,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": false
+      },
+      {
+        "id": "EVAL-12",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4505,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 369.88,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-13",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4502,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 454.35,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-14",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4501,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 363.95,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-15",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4501,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 335.07,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-16",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 368.35,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": false
+      },
+      {
+        "id": "EVAL-17",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 432.24,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": false
+      },
+      {
+        "id": "EVAL-18",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 443.95,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": false
+      },
+      {
+        "id": "EVAL-19",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4515,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 384.31,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-20",
+        "category": "direct_contradiction",
+        "expected_verdict": "Misleading",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.4503,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 443.92,
+        "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-21",
+        "category": "partially_supported",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Partially Reliable",
+        "reliability_score": 69.3,
+        "hallucination_risk": 0.1252,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 669.78,
+        "overall_explanation": "Partially Reliable (69.3/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-22",
+        "category": "partially_supported",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Partially Reliable",
+        "reliability_score": 69.9,
+        "hallucination_risk": 0.1256,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 996.17,
+        "overall_explanation": "Partially Reliable (69.9/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-23",
+        "category": "partially_supported",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Partially Reliable",
+        "reliability_score": 66.3,
+        "hallucination_risk": 0.1253,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 790.98,
+        "overall_explanation": "Partially Reliable (66.3/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-24",
+        "category": "partially_supported",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 42.1,
+        "hallucination_risk": 0.2258,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 749.67,
+        "overall_explanation": "Misleading (42.1/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 2 factual claims.",
+        "correct": false
+      },
+      {
+        "id": "EVAL-25",
+        "category": "partially_supported",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Misleading",
+        "reliability_score": 43.2,
+        "hallucination_risk": 0.2287,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 627.68,
+        "overall_explanation": "Misleading (43.2/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 2 factual claims.",
+        "correct": false
+      },
+      {
+        "id": "EVAL-26",
+        "category": "insufficient_evidence",
+        "expected_verdict": "Unverifiable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Unverifiable",
+        "reliability_score": 15.0,
+        "hallucination_risk": 0.325,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 102.96,
+        "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-27",
+        "category": "insufficient_evidence",
+        "expected_verdict": "Unverifiable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Unverifiable",
+        "reliability_score": null,
+        "hallucination_risk": null,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 0.68,
+        "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-28",
+        "category": "insufficient_evidence",
+        "expected_verdict": "Unverifiable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Unverifiable",
+        "reliability_score": 15.0,
+        "hallucination_risk": 0.325,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 81.84,
+        "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-29",
+        "category": "insufficient_evidence",
+        "expected_verdict": "Unverifiable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Unverifiable",
+        "reliability_score": 15.0,
+        "hallucination_risk": 0.325,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 63.64,
+        "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-30",
+        "category": "fabricated",
+        "expected_verdict": "Fabricated",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 378.59,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": true
+      },
+      {
+        "id": "EVAL-31",
+        "category": "fabricated",
+        "expected_verdict": "Fabricated",
+        "expected_hallucinated": true,
+        "expected_contradiction": false,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 429.01,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": true
+      },
+      {
+        "id": "EVAL-32",
+        "category": "fabricated",
+        "expected_verdict": "Fabricated",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 504.62,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": true
+      },
+      {
+        "id": "EVAL-33",
+        "category": "fabricated",
+        "expected_verdict": "Fabricated",
+        "expected_hallucinated": true,
+        "expected_contradiction": true,
+        "predicted_verdict": "Fabricated",
+        "reliability_score": 0.0,
+        "hallucination_risk": 0.78,
+        "predicted_contradictions_count": 1,
+        "processing_time_ms": 484.65,
+        "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
+        "correct": true
+      },
+      {
+        "id": "EVAL-34",
+        "category": "conversational_zero_claims",
+        "expected_verdict": "Unverifiable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Unverifiable",
+        "reliability_score": null,
+        "hallucination_risk": null,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 1.79,
+        "overall_explanation": "The response contains no verifiable factual claims (e.g., conversational text, opinions, or empty input), so it is marked Unverifiable.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-35",
+        "category": "mixed_evidence",
+        "expected_verdict": "Partially Reliable",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Partially Reliable",
+        "reliability_score": 66.8,
+        "hallucination_risk": 0.1257,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 732.89,
+        "overall_explanation": "Partially Reliable (66.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+        "correct": true
+      },
+      {
+        "id": "EVAL-36",
+        "category": "fully_supported",
+        "expected_verdict": "Trustworthy",
+        "expected_hallucinated": false,
+        "expected_contradiction": false,
+        "predicted_verdict": "Trustworthy",
+        "reliability_score": 99.9,
+        "hallucination_risk": 0.0018,
+        "predicted_contradictions_count": 0,
+        "processing_time_ms": 326.69,
+        "overall_explanation": "Trustworthy (99.9/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+        "correct": true
+      }
+    ]
+  }
+}
