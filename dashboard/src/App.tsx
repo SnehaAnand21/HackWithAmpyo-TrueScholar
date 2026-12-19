@@ -118,7 +118,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-teal-200/80">
-                Ask. Verify. Trust. · Team Pacers (Harshini Kishore &amp; Sneha A) · Easwari Engineering College
+                Ask. Verify. Trust. · Team Pacers (Harshini Kishore, Sneha A &amp; Varsha B Kishan) · Easwari Engineering College
               </p>
             </div>
           </div>

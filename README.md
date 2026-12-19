@@ -3,7 +3,8 @@
 > **"Ask. Verify. Trust."** — *Every AI answer is audited before delivery.*  
 > **HackWithAMYPO 2026 Grand Finale (21 Dec 2026, SREC Coimbatore)**  
 > **Team Pacers** — Easwari Engineering College  
-> **Developer 2 (This Service):** Sneha A — *AI Reliability, Hallucination Detection & Explainability Engineer*  
+> **Members:** Harshini Kishore · Sneha A · Varsha B Kishan  
+> **Developer 2 (PS2 Verification Engine):** Sneha A — *AI Reliability, Hallucination Detection & Explainability Engineer*  
 > **Problem Statements:** PS2 (*AI Hallucination Detection & Reliability Scoring*) + PS7 (*Local Database Question Answering*)
 
 ---

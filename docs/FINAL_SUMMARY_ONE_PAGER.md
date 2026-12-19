@@ -1,7 +1,7 @@
 # TrueScholar — One-Page Final Summary (HackWithAMYPO 2026 Grand Finale)
 
 **Team:** Pacers | Easwari Engineering College  
-**Members:** Harshini Kishore (Developer 1 — Platform & Local RAG) · Sneha A (Developer 2 — AI Reliability, Hallucination Detection & Explainability Engine)  
+**Members:** Harshini Kishore (Developer 1 — Platform & Local RAG) · Sneha A (Developer 2 — AI Reliability, Hallucination Detection & Explainability Engine) · Varsha B Kishan (Team Member — TrueScholar Frontend, Testing & Demo Operations)  
 **Problem Statements:** PS2 (AI Hallucination Detection & Reliability Scoring) + PS7 (Local Database Question Answering)  
 **Date:** 21 December 2026 · SREC, Coimbatore
 

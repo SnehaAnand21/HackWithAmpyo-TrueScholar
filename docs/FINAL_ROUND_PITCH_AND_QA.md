@@ -28,6 +28,12 @@
   - **Scoring, Trust Verdict & XAI** (`reliability_scorer.py`, `trust_classifier.py`, `explainability_engine.py`): transparent mathematical formula (`0–100`), hallucination risk index, 5 verdicts + `Verification unavailable`.
   - **Real Evaluation Harness** (`run_benchmark.py`): `scikit-learn` Precision, Recall, F1, Confusion Matrix, FPR, FNR, Brier/ECE, p50/p95 latency.
 
+### Varsha B Kishan — Team Member
+- **Role:** UI/UX Testing, Evaluation Support & Final Round Presentation *(adjust/confirm specific role before presenting)*
+- **Key Contributions:**
+  - Supports end-to-end QA testing across Student, Faculty, Admin, and Explainability views.
+  - Assists with dataset/scenario validation, documentation review, and live Final Round demonstration coordination.
+
 ---
 
 ## 2. 4-Minute Live Demo Script (Requirement #8 & Grand Finale)
