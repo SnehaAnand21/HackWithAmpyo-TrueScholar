@@ -3,8 +3,7 @@
 > **"Ask. Verify. Trust."** — *Every AI answer is audited before delivery.*  
 > **HackWithAMYPO 2026 Grand Finale (21 Dec 2026, SREC Coimbatore)**  
 > **Team Pacers** — Easwari Engineering College  
-> **Grand Finale Presenters:** Sneha A (Lead — PS2 Verification Engine) · Varsha B Kishan (Co-Presenter — PS7 Portal & Demo)  
-> *(Stage 1/2 collaborator: Harshini Kishore)*  
+> **Team:** Sneha A (Team Leader) · Varsha B Kishan (Team Member) · Harshini Kishore (Team Member)  
 > **Problem Statements:** PS2 (*AI Hallucination Detection & Reliability Scoring*) + PS7 (*Local Database Question Answering*)
 
 ### Quick Links for Judges

@@ -126,8 +126,8 @@ def build_deck() -> None:
     # Team card
     add_rect(s1, 7.6, 4.25, 4.9, 1.75, RGBColor(9, 54, 52), ACCENT, 1.5)
     add_text(s1, 7.9, 4.40, 4.3, 0.3, "TEAM PACERS  •  EASWARI ENGINEERING COLLEGE", size=10, bold=True, color=ACCENT)
-    add_text(s1, 7.9, 4.78, 4.3, 0.4, "Grand Finale Presenters:", size=11, bold=True, color=MINT_TEXT)
-    add_text(s1, 7.9, 5.08, 4.3, 0.8, "•  Sneha A (Lead — PS2 Trust Engine)\n•  Varsha B Kishan (Co-Presenter — PS7 & Demo)\n•  Stage 1/2 collaborator: Harshini Kishore", size=11, color=WHITE)
+    add_text(s1, 7.9, 4.78, 4.3, 0.35, "Team Members:", size=11, bold=True, color=MINT_TEXT)
+    add_text(s1, 7.9, 5.08, 4.3, 0.85, "•  Sneha A — Team Leader\n•  Varsha B Kishan — Team Member\n•  Harshini Kishore — Team Member", size=11.5, color=WHITE)
 
     # Value prop footer
     add_rect(s1, 0.8, 6.2, 11.7, 0.72, RGBColor(4, 30, 29), None)
@@ -386,12 +386,12 @@ def build_deck() -> None:
     add_rect(s11, 0.7, 1.22, 11.9, 0.04, ACCENT, rounded=False)
 
     add_rect(s11, 0.7, 1.6, 5.75, 2.75, RGBColor(9, 54, 52), ACCENT, 1.4)
-    add_text(s11, 1.0, 1.8, 5.15, 0.35, "Grand Finale Presenters — Team Pacers", size=14, bold=True, color=ACCENT)
+    add_text(s11, 1.0, 1.8, 5.15, 0.35, "Team Pacers — Easwari Engineering College", size=14, bold=True, color=ACCENT)
     add_bullets(s11, 1.0, 2.28, 5.15, 1.9, [
-        "Sneha A — Lead Presenter (PS2 Verification Engine, NLI, Scoring, XAI & Benchmarks)",
-        "Varsha B Kishan — Co-Presenter (PS7 Local RAG Portal, Role Workflows & QA Demo)",
-        "Stage 1/2 Collaborator: Harshini Kishore",
-        "Easwari Engineering College  •  SREC Coimbatore",
+        "Sneha A — Team Leader (PS2 Verification Engine, NLI, Scoring, XAI & Benchmarks)",
+        "Varsha B Kishan — Team Member (PS7 Portal Demo, QA Testing & Validation)",
+        "Harshini Kishore — Team Member (Platform & PS7 Local RAG)",
+        "HackWithAMYPO 2026 Grand Finale  •  SREC Coimbatore",
     ], size=12, color=WHITE, space_after=8)
 
     add_rect(s11, 6.85, 1.6, 5.75, 2.75, RGBColor(9, 54, 52), ACCENT, 1.4)
