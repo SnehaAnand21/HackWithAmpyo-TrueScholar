@@ -156,10 +156,13 @@ class PS7Database:
             )
 
     def _infer_course_code(self, doc_id: str) -> str:
+        upper = doc_id.upper()
         for code, _, _ in DEFAULT_COURSES:
-            if code in doc_id.upper():
+            if code in upper:
                 return code
-        if "AI412" in doc_id.upper():
+        if "PY101" in upper:
+            return "CS101"
+        if "AI412" in upper:
             return "ML401"
         return "ACAD2026"
 

@@ -71,5 +71,8 @@ class PS2VerifierClient:
                 "hallucination_risk": None,
                 "claims": [],
                 "contradictions": [],
-                "overall_explanation": f"Could not reach PS2 Verification Engine at {self.base_url}: {exc}",
+                "overall_explanation": (
+                    f"Could not reach PS2 Verification Engine at {self.base_url}: "
+                    f"{type(exc).__name__}{f' ({exc})' if str(exc) else ''}"
+                ),
             }

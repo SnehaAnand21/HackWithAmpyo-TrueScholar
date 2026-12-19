@@ -135,10 +135,15 @@ class NLIEngine:
             evaluated,
             key=lambda e: (e.nli.entailment, e.semantic_similarity),
         )
-        # Strongest contradicting candidate by contradiction probability
+        # Strongest contradicting candidate weighted by topical relevance & deterministic conflicts
+        # so an unrelated low-similarity passage never overrides the actual conflicting source
         strongest_contra = max(
             evaluated,
-            key=lambda e: (e.nli.contradiction, e.semantic_similarity),
+            key=lambda e: (
+                1 if e.numeric_conflicts else 0,
+                e.nli.contradiction * max(0.25, e.semantic_similarity),
+                e.semantic_similarity,
+            ),
         )
 
         # Conservative weighted aggregation across relevant passages

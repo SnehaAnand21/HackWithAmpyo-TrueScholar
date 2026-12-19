@@ -56,13 +56,13 @@ export default function App() {
   };
 
   const navItems: Array<{ id: Tab; label: string; icon: React.ReactNode }> = [
-    { id: "chat", label: "Student AI Chat (PS7+PS2)", icon: <MessageSquare className="h-4 w-4" /> },
+    { id: "chat", label: "AI Chat (PS7+PS2)", icon: <MessageSquare className="h-4 w-4" /> },
     { id: "verify", label: "PS2 Verify Lab", icon: <ShieldCheck className="h-4 w-4" /> },
     { id: "faculty", label: "Faculty Audit", icon: <UserCheck className="h-4 w-4" /> },
-    { id: "admin", label: "Admin Console", icon: <Shield className="h-4 w-4" /> },
-    { id: "benchmark", label: "Evaluation Metrics", icon: <BarChart3 className="h-4 w-4" /> },
-    { id: "knowledge", label: "Sources & Audit Log", icon: <BookOpen className="h-4 w-4" /> },
-    { id: "system", label: "Models & Health", icon: <Activity className="h-4 w-4" /> },
+    { id: "admin", label: "Admin", icon: <Shield className="h-4 w-4" /> },
+    { id: "benchmark", label: "Metrics", icon: <BarChart3 className="h-4 w-4" /> },
+    { id: "knowledge", label: "Sources & Log", icon: <BookOpen className="h-4 w-4" /> },
+    { id: "system", label: "Health", icon: <Activity className="h-4 w-4" /> },
   ];
 
   const renderMain = () => {
@@ -127,11 +127,11 @@ export default function App() {
             <span
               className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border ${
                 ps7Ok
-                  ? "bg-cyan-500/15 text-cyan-200 border-cyan-400/30"
+                  ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/30"
                   : "bg-slate-700 text-slate-300 border-slate-600"
               }`}
             >
-              <span className={`h-2 w-2 rounded-full ${ps7Ok ? "bg-cyan-400" : "bg-slate-400"}`} />
+              <span className={`h-2 w-2 rounded-full ${ps7Ok ? "bg-emerald-400" : "bg-slate-400"}`} />
               PS7 RAG {ps7Ok ? "Online" : "Offline"}
             </span>
             <span

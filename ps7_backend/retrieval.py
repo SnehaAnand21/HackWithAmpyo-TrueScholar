@@ -79,7 +79,10 @@ class HybridRetriever:
                 device=self.device,
                 local_files_only=self.local_only,
             )
-            self.dimension = self.embedder.get_sentence_embedding_dimension() or 384
+            dim_fn = getattr(self.embedder, "get_embedding_dimension", None) or getattr(
+                self.embedder, "get_sentence_embedding_dimension", None
+            )
+            self.dimension = (dim_fn() if dim_fn else 384) or 384
             self.embed_error = None
             logger.info("PS7 embedding model ready (dim=%d, backend=%s).", self.dimension, self.vector_backend)
         except Exception as exc:
