@@ -1,6 +1,6 @@
 {
-  "run_id": "BENCH-20261218-182434",
-  "timestamp": "2026-12-18T18:24:34.961607+00:00",
+  "run_id": "BENCH-20261219-073417",
+  "timestamp": "2026-12-19T07:34:17.069162+00:00",
   "models": {
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "nli_model": "cross-encoder/nli-deberta-v3-small",
@@ -14,12 +14,12 @@
     "Misleading",
     "Fabricated"
   ],
-  "overall_accuracy": 0.8056,
-  "macro_f1": 0.8026,
+  "overall_accuracy": 0.8333,
+  "macro_f1": 0.8267,
   "confusion_matrix": [
     [
-      10,
-      1,
+      11,
+      0,
       0,
       0,
       0
@@ -56,14 +56,14 @@
   "classification_report": {
     "Trustworthy": {
       "precision": 1.0,
-      "recall": 0.9091,
-      "f1-score": 0.9524,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 11.0
     },
     "Partially Reliable": {
-      "precision": 0.8,
+      "precision": 1.0,
       "recall": 0.6667,
-      "f1-score": 0.7273,
+      "f1-score": 0.8,
       "support": 6.0
     },
     "Unverifiable": {
@@ -84,30 +84,30 @@
       "f1-score": 0.6667,
       "support": 4.0
     },
-    "accuracy": 0.8056,
+    "accuracy": 0.8333,
     "macro avg": {
-      "precision": 0.81,
-      "recall": 0.8352,
-      "f1-score": 0.8026,
+      "precision": 0.85,
+      "recall": 0.8533,
+      "f1-score": 0.8267,
       "support": 36.0
     },
     "weighted avg": {
-      "precision": 0.8417,
-      "recall": 0.8056,
-      "f1-score": 0.8104,
+      "precision": 0.875,
+      "recall": 0.8333,
+      "f1-score": 0.837,
       "support": 36.0
     }
   },
   "hallucination_detection": {
-    "precision": 0.9048,
+    "precision": 0.95,
     "recall": 1.0,
-    "f1_score": 0.95,
-    "false_positive_rate": 0.1176,
+    "f1_score": 0.9744,
+    "false_positive_rate": 0.0588,
     "false_negative_rate": 0.0,
-    "trustworthy_flagged_rate": 0.0909,
+    "trustworthy_flagged_rate": 0.0,
     "tp": 19,
-    "fp": 2,
-    "tn": 15,
+    "fp": 1,
+    "tn": 16,
     "fn": 0
   },
   "contradiction_detection": {
@@ -117,35 +117,27 @@
     "f1_score": 0.8966
   },
   "calibration": {
-    "brier_score": 0.1776,
-    "ece": 0.2347,
+    "brier_score": 0.1771,
+    "ece": 0.2386,
     "note": "Diagnostic calibration check on the evaluation set; heuristic scores are not claimed globally calibrated."
   },
   "latency_ms": {
-    "mean": 279.63,
-    "median_p50": 271.9,
-    "p95": 434.92,
-    "min": 0.51,
-    "max": 612.5,
+    "mean": 452.34,
+    "median_p50": 438.08,
+    "p95": 831.49,
+    "min": 0.68,
+    "max": 996.17,
     "within_10s_budget_count": 36,
     "within_10s_budget_rate": 1.0
   },
   "false_positives": [
     {
-      "id": "EVAL-03",
-      "category": "fully_supported",
-      "expected": "Trustworthy",
-      "predicted": "Partially Reliable",
-      "reliability_score": 64.8,
-      "reason": "Partially Reliable (64.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention."
-    },
-    {
       "id": "EVAL-35",
       "category": "mixed_evidence",
       "expected": "Partially Reliable",
       "predicted": "Partially Reliable",
-      "reliability_score": 64.2,
-      "reason": "Partially Reliable (64.2/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention."
+      "reliability_score": 66.8,
+      "reason": "Partially Reliable (66.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention."
     }
   ],
   "false_negatives": [],
@@ -157,11 +149,11 @@
       "expected_hallucinated": false,
       "expected_contradiction": false,
       "predicted_verdict": "Trustworthy",
-      "reliability_score": 96.6,
-      "hallucination_risk": 0.003,
+      "reliability_score": 98.2,
+      "hallucination_risk": 0.0031,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 419.92,
-      "overall_explanation": "Trustworthy (96.6/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+      "processing_time_ms": 590.84,
+      "overall_explanation": "Trustworthy (98.2/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
     {
@@ -174,7 +166,7 @@
       "reliability_score": 91.1,
       "hallucination_risk": 0.001,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 414.15,
+      "processing_time_ms": 911.86,
       "overall_explanation": "Trustworthy (91.1/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -184,13 +176,13 @@
       "expected_verdict": "Trustworthy",
       "expected_hallucinated": false,
       "expected_contradiction": false,
-      "predicted_verdict": "Partially Reliable",
-      "reliability_score": 64.8,
-      "hallucination_risk": 0.1319,
+      "predicted_verdict": "Trustworthy",
+      "reliability_score": 98.5,
+      "hallucination_risk": 0.0016,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 455.82,
-      "overall_explanation": "Partially Reliable (64.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
-      "correct": false
+      "processing_time_ms": 804.7,
+      "overall_explanation": "Trustworthy (98.5/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
+      "correct": true
     },
     {
       "id": "EVAL-04",
@@ -202,7 +194,7 @@
       "reliability_score": 95.6,
       "hallucination_risk": 0.0008,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 427.95,
+      "processing_time_ms": 533.46,
       "overall_explanation": "Trustworthy (95.6/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -216,7 +208,7 @@
       "reliability_score": 99.2,
       "hallucination_risk": 0.0003,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 305.03,
+      "processing_time_ms": 371.41,
       "overall_explanation": "Trustworthy (99.2/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -230,7 +222,7 @@
       "reliability_score": 96.8,
       "hallucination_risk": 0.0007,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 339.48,
+      "processing_time_ms": 454.45,
       "overall_explanation": "Trustworthy (96.8/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -244,7 +236,7 @@
       "reliability_score": 97.4,
       "hallucination_risk": 0.0001,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 310.95,
+      "processing_time_ms": 366.31,
       "overall_explanation": "Trustworthy (97.4/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -258,7 +250,7 @@
       "reliability_score": 99.3,
       "hallucination_risk": 0.0004,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 612.5,
+      "processing_time_ms": 448.91,
       "overall_explanation": "Trustworthy (99.3/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -272,7 +264,7 @@
       "reliability_score": 95.0,
       "hallucination_risk": 0.0014,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 385.37,
+      "processing_time_ms": 503.64,
       "overall_explanation": "Trustworthy (95.0/100): 2/2 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -286,7 +278,7 @@
       "reliability_score": 94.7,
       "hallucination_risk": 0.0041,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 320.36,
+      "processing_time_ms": 388.22,
       "overall_explanation": "Trustworthy (94.7/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     },
@@ -300,7 +292,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 269.25,
+      "processing_time_ms": 372.93,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": false
     },
@@ -314,7 +306,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4505,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 253.49,
+      "processing_time_ms": 369.88,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -328,7 +320,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4502,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 404.14,
+      "processing_time_ms": 454.35,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -342,7 +334,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4501,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 274.56,
+      "processing_time_ms": 363.95,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -356,7 +348,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4501,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 251.05,
+      "processing_time_ms": 335.07,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -370,7 +362,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 251.27,
+      "processing_time_ms": 368.35,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": false
     },
@@ -384,7 +376,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 237.51,
+      "processing_time_ms": 432.24,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": false
     },
@@ -398,7 +390,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 268.84,
+      "processing_time_ms": 443.95,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": false
     },
@@ -412,7 +404,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4515,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 248.36,
+      "processing_time_ms": 384.31,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -426,7 +418,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.4503,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 236.27,
+      "processing_time_ms": 443.92,
       "overall_explanation": "Misleading (0.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 1 factual claims.",
       "correct": true
     },
@@ -440,7 +432,7 @@
       "reliability_score": 69.3,
       "hallucination_risk": 0.1252,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 329.34,
+      "processing_time_ms": 669.78,
       "overall_explanation": "Partially Reliable (69.3/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
       "correct": true
     },
@@ -451,11 +443,11 @@
       "expected_hallucinated": true,
       "expected_contradiction": false,
       "predicted_verdict": "Partially Reliable",
-      "reliability_score": 67.0,
-      "hallucination_risk": 0.126,
+      "reliability_score": 69.9,
+      "hallucination_risk": 0.1256,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 353.36,
-      "overall_explanation": "Partially Reliable (67.0/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+      "processing_time_ms": 996.17,
+      "overall_explanation": "Partially Reliable (69.9/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
       "correct": true
     },
     {
@@ -468,7 +460,7 @@
       "reliability_score": 66.3,
       "hallucination_risk": 0.1253,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 372.23,
+      "processing_time_ms": 790.98,
       "overall_explanation": "Partially Reliable (66.3/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
       "correct": true
     },
@@ -479,11 +471,11 @@
       "expected_hallucinated": true,
       "expected_contradiction": false,
       "predicted_verdict": "Misleading",
-      "reliability_score": 40.0,
-      "hallucination_risk": 0.2261,
+      "reliability_score": 42.1,
+      "hallucination_risk": 0.2258,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 334.1,
-      "overall_explanation": "Misleading (40.0/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 2 factual claims.",
+      "processing_time_ms": 749.67,
+      "overall_explanation": "Misleading (42.1/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 2 factual claims.",
       "correct": false
     },
     {
@@ -496,7 +488,7 @@
       "reliability_score": 43.2,
       "hallucination_risk": 0.2287,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 357.9,
+      "processing_time_ms": 627.68,
       "overall_explanation": "Misleading (43.2/100): 1 contradiction(s) or misleading claim(s) conflict with retrieved academic evidence across 2 factual claims.",
       "correct": false
     },
@@ -510,7 +502,7 @@
       "reliability_score": 15.0,
       "hallucination_risk": 0.325,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 57.69,
+      "processing_time_ms": 102.96,
       "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
       "correct": true
     },
@@ -524,7 +516,7 @@
       "reliability_score": null,
       "hallucination_risk": null,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 0.51,
+      "processing_time_ms": 0.68,
       "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
       "correct": true
     },
@@ -538,7 +530,7 @@
       "reliability_score": 15.0,
       "hallucination_risk": 0.325,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 47.55,
+      "processing_time_ms": 81.84,
       "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
       "correct": true
     },
@@ -552,7 +544,7 @@
       "reliability_score": 15.0,
       "hallucination_risk": 0.325,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 50.26,
+      "processing_time_ms": 63.64,
       "overall_explanation": "Unverifiable: insufficient retrieved evidence to confirm or refute the 1 extracted factual claim(s). Absence of evidence is not treated as proof of fabrication.",
       "correct": true
     },
@@ -566,7 +558,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 218.75,
+      "processing_time_ms": 378.59,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": true
     },
@@ -580,7 +572,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 230.07,
+      "processing_time_ms": 429.01,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": true
     },
@@ -594,7 +586,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 240.14,
+      "processing_time_ms": 504.62,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": true
     },
@@ -608,7 +600,7 @@
       "reliability_score": 0.0,
       "hallucination_risk": 0.78,
       "predicted_contradictions_count": 1,
-      "processing_time_ms": 226.88,
+      "processing_time_ms": 484.65,
       "overall_explanation": "Fabricated (0.0/100): strict fabrication criteria were triggered (1 fabricated claim(s), 0 contradicted).",
       "correct": true
     },
@@ -622,7 +614,7 @@
       "reliability_score": null,
       "hallucination_risk": null,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 0.97,
+      "processing_time_ms": 1.79,
       "overall_explanation": "The response contains no verifiable factual claims (e.g., conversational text, opinions, or empty input), so it is marked Unverifiable.",
       "correct": true
     },
@@ -633,11 +625,11 @@
       "expected_hallucinated": false,
       "expected_contradiction": false,
       "predicted_verdict": "Partially Reliable",
-      "reliability_score": 64.2,
-      "hallucination_risk": 0.1262,
+      "reliability_score": 66.8,
+      "hallucination_risk": 0.1257,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 344.62,
-      "overall_explanation": "Partially Reliable (64.2/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
+      "processing_time_ms": 732.89,
+      "overall_explanation": "Partially Reliable (66.8/100): 1/2 claims are supported, while 1 lack sufficient evidence and 0 require attention.",
       "correct": true
     },
     {
@@ -650,7 +642,7 @@
       "reliability_score": 99.9,
       "hallucination_risk": 0.0018,
       "predicted_contradictions_count": 0,
-      "processing_time_ms": 215.87,
+      "processing_time_ms": 326.69,
       "overall_explanation": "Trustworthy (99.9/100): 1/1 verifiable factual claims are logically entailed by retrieved academic sources, with zero detected contradictions or fabricated citations.",
       "correct": true
     }

@@ -73,9 +73,6 @@ class EvidenceMatcher:
         passage_text: str,
     ) -> Tuple[str, float]:
         """Select the most semantically relevant 1-2 sentence excerpt from a passage."""
-        if len(passage_text) <= 320:
-            return passage_text.strip(), 0.0
-
         sent_spans = split_sentences_with_offsets(passage_text)
         sentences = [s[0].strip() for s in sent_spans if len(s[0].strip()) >= 12]
         if len(sentences) <= 1:
@@ -86,9 +83,12 @@ class EvidenceMatcher:
         best_idx = int(np.argmax(sims))
         best_sim = float(sims[best_idx])
 
-        # Include an adjacent sentence if the best sentence is very short
+        # Only narrow when a single sentence is a clearly better focal premise
+        if len(passage_text) <= 260 and best_sim < 0.72:
+            return passage_text.strip(), best_sim
+
         excerpt = sentences[best_idx]
-        if len(excerpt) < 110 and best_idx + 1 < len(sentences):
+        if len(excerpt) < 90 and best_idx + 1 < len(sentences):
             excerpt = f"{excerpt} {sentences[best_idx + 1]}"
         return excerpt.strip(), best_sim
 
